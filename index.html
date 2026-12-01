@@ -745,4 +745,29 @@ setTimeout(function(){
   document.body.appendChild(b);
 },1000);
 </script>
+<script>
+// === TOMBOL MANUAL SYNC - BIAR KETAHUAN NGIRIM ATAU ENGGAK ===
+setTimeout(function(){
+  var d = document.createElement("div");
+  d.style.cssText = "position:fixed;bottom:10px;left:10px;right:10px;z-index:9999;display:flex;gap:8px;";
+  d.innerHTML = '<button id="btnKirim" style="flex:1;background:#2e7d32;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:bold;">⬆️ KIRIM DATA INI KE HP LAIN</button><button id="btnAmbil" style="flex:1;background:#1565c0;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:bold;">⬇️ AMBIL DATA DARI HP LAIN</button>';
+  document.body.appendChild(d);
+
+  document.getElementById("btnKirim").onclick = async function(){
+    this.textContent = "⏳ LAGI NGIRIM...";
+    await pushKeCloud();
+    this.textContent = "✅ UDAH DIKIRIM! Cek HP lain 20 detik lagi";
+    alert("UDAH DIKIRIM Bos! Total: " + pages.length + " halaman, Halaman 1 ada " + (pages[0]?pages[0].data.length:0) + " org. Sekarang buka HP lain, pencet AMBIL.");
+    setTimeout(()=>{ this.textContent="⬆️ KIRIM DATA INI KE HP LAIN"; }, 3000);
+  };
+  document.getElementById("btnAmbil").onclick = async function(){
+    this.textContent = "⏳ LAGI NGAMBIL...";
+    syncTerakhir = 0; _waktuLokal = 0;
+    await tarikDariCloud();
+    this.textContent = "✅ UDAH DIAMBIL! Cek datanya";
+    alert("UDAH DIAMBIL Bos! Sekarang Halaman 1 ada " + (pages[0]?pages[0].data.length:0) + " org.");
+    setTimeout(()=>{ this.textContent="⬇️ AMBIL DATA DARI HP LAIN"; }, 3000);
+  };
+}, 1500);
+</script>
 </body></html>
