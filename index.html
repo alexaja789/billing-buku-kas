@@ -86,5 +86,64 @@ window.tambah = async ()=>{
 };
 window.hapus = async (id)=>{ if(confirm("Hapus?")) await deleteDoc(doc(db,"transaksi",id)); };
 </script>
+<!-- FIREBASE SYNC - Billing G-Acces -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+  var firebaseConfig = {
+    apiKey: "AIzaSyAV4N9Btc3NGD7SqhoEJ7XSoTIrW7NAIgs",
+    authDomain: "billing-buku-kas.firebaseapp.com",
+    databaseURL: "https://billing-buku-kas-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "billing-buku-kas",
+    storageBucket: "billing-buku-kas.firebasestorage.app",
+    messagingSenderId: "461696479193",
+    appId: "1:461696479193:web:e719d3123704b0c6b5f3c8"
+  };
+  firebase.initializeApp(firebaseConfig);
+  var db = firebase.database();
+  var ref = db.ref("billing_gacces_v1");
+  var sedangDariFirebase = false;
+  var timerSync = null;
+
+  // 1. TIMPA savePages biar tiap ada perubahan langsung naik ke Firebase
+  var oriSave = window.savePages;
+  window.savePages = function(){
+    try{ oriSave(); }catch(e){}
+    if(sedangDariFirebase) return;
+    clearTimeout(timerSync);
+    timerSync = setTimeout(function(){
+      try{
+        ref.set({ pages: pages, current: currentPageIndex, zoom: zoomLevel, updatedAt: Date.now() });
+      }catch(e){ console.log("Gagal sync", e); }
+    }, 500);
+  };
+  // Biar savePages di dalam file lama kepanggil versi baru
+  savePages = window.savePages;
+
+  // 2. DENGERIN Firebase, kalau HP lain ngubah, HP ini ikut berubah OTOMATIS
+  ref.on("value", function(snap){
+    var data = snap.val();
+    if(!data || !data.pages) return;
+    // Jangan timpa kalau datanya sama persis
+    if(JSON.stringify(data.pages) === JSON.stringify(pages)) return;
+    sedangDariFirebase = true;
+    pages = data.pages;
+    currentPageIndex = data.current || 0;
+    if(currentPageIndex >= pages.length) currentPageIndex = 0;
+    if(data.zoom) zoomLevel = data.zoom;
+    try{ oriSave(); }catch(e){}
+    try{ renderPagesBar(); render(); applyZoom(); }catch(e){}
+    sedangDariFirebase = false;
+  });
+
+  // 3. Indikator di atas
+  setTimeout(function(){
+    var el = document.getElementById("pageInfo");
+    if(el) el.innerHTML += " • <b style='color:#4caf50'>● ONLINE FIREBASE</b>";
+  }, 1000);
+  console.log("Firebase Sync AKTIF");
+})();
+</script>
 </body>
 </html>
