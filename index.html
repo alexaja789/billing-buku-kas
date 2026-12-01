@@ -671,4 +671,85 @@ loadPages();renderPagesBar();render();applyZoom();
   render();
 })();
 </script>
+  <!-- FIREBASE REALTIME SYNC - G-ACCES -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+(function(){
+  var cfg={apiKey:"AIzaSyAV4N9Btc3NGD7SqhoEJ7XSoTIrW7NAIgs",authDomain:"billing-buku-kas.firebaseapp.com",databaseURL:"https://billing-buku-kas-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"billing-buku-kas",storageBucket:"billing-buku-kas.firebasestorage.app",messagingSenderId:"461696479193",appId:"1:461696479193:web:e719d3123704b0c6b5f3c8"};
+  firebase.initializeApp(cfg);
+  var db = firebase.database();
+  var ref = db.ref("billing_gacces_REALTIME");
+  var dariFB = false;
+  var lastSync = "";
+
+  // 1. Kalau ada perubahan di HP ini, kirim ke Firebase
+  var oriSet = localStorage.setItem.bind(localStorage);
+  localStorage.setItem = function(k,v){
+    oriSet(k,v);
+    if(dariFB) return;
+    kirimKeFB();
+  };
+  var oriRemove = localStorage.removeItem.bind(localStorage);
+  localStorage.removeItem = function(k){
+    oriRemove(k);
+    if(!dariFB) kirimKeFB();
+  };
+
+  function ambilSemua(){
+    var data = {};
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      data[k] = localStorage.getItem(k);
+    }
+    return data;
+  }
+
+  var timerKirim = null;
+  function kirimKeFB(){
+    clearTimeout(timerKirim);
+    timerKirim = setTimeout(function(){
+      try{
+        var data = ambilSemua();
+        var json = JSON.stringify(data);
+        if(json === lastSync) return;
+        lastSync = json;
+        ref.set({ data: data, updatedAt: Date.now() });
+      }catch(e){}
+    }, 500);
+  }
+
+  // 2. Kalau ada perubahan dari HP lain, terima & refresh
+  ref.on("value", function(snap){
+    var val = snap.val();
+    if(!val || !val.data) return;
+    var json = JSON.stringify(val.data);
+    if(json === lastSync) return;
+    dariFB = true;
+    try{
+      // hapus yang lama, isi yang baru dari Firebase
+      var keysLama = [];
+      for(var i=0;i<localStorage.length;i++) keysLama.push(localStorage.key(i));
+      keysLama.forEach(function(k){ oriRemove(k); });
+      Object.keys(val.data).forEach(function(k){
+        oriSet(k, val.data[k]);
+      });
+      lastSync = json;
+      location.reload(); // refresh biar tabel langsung update
+    }catch(e){}
+    dariFB = false;
+  });
+
+  // 3. Tanda ONLINE di atas
+  setTimeout(function(){
+    var h = document.querySelector("h2") || document.body;
+    var span = document.createElement("div");
+    span.innerHTML = '<b style="color:#4caf50;font-size:12px">● ONLINE REALTIME</b>';
+    if(h && h.parentNode) h.parentNode.insertBefore(span, h.nextSibling);
+  }, 1000);
+
+  // Kirim pertama kali saat buka
+  setTimeout(kirimKeFB, 2000);
+})();
+</script>
 </body></html>
