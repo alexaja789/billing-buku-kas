@@ -1,674 +1,90 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes"><title>Billing G-Acces</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Roboto,Arial,sans-serif}body{background:#121212;color:#fff;padding-bottom:85px}
-.topbar{display:flex;align-items:center;gap:8px;padding:12px;background:#1a1a1a;position:sticky;top:0;z-index:10;border-bottom:1px solid #2a2a2a;flex-wrap:wrap}.topbar h2{font-size:20px}.topbar .x{margin-left:auto;cursor:pointer;color:#aaa}
-.zoom-bar{display:flex;align-items:center;gap:4px;background:#222;border:1px solid #333;border-radius:20px;padding:2px}.zoom-bar button{background:#333;color:#fff;border:none;width:28px;height:28px;border-radius:50%;font-size:16px;cursor:pointer}.zoom-bar span{font-size:12px;min-width:42px;text-align:center;cursor:pointer;font-weight:bold}
-.pages-bar{display:flex;gap:8px;overflow:auto;padding:10px 10px 4px;background:#1a1a1a}.page-chip{flex-shrink:0;background:#222;border:1px solid #333;color:#aaa;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;white-space:nowrap}.page-chip.active{background:#2196f3;color:#fff;font-weight:bold}
-.page-manage{display:flex;gap:6px;padding:0 10px 8px;background:#1a1a1a;flex-wrap:wrap}.page-manage button{background:#222;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer}.page-manage button.backup{background:#1b5e20}.page-manage button.restore{background:#e65100}.page-manage button.tunggak-on{background:#3d0d0d;color:#ff8a80}.page-manage button.tunggak-off{background:#1b5e20;color:#a5d6a7}.page-manage button.danger{background:#3d0d0d;color:#ff8a80}
-.rekap{display:flex;gap:8px;overflow:auto;padding:10px}.rekap div{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:10px;min-width:115px;text-align:center;flex-shrink:0}.rekap b{font-size:16px;color:#4caf50}.rekap small{color:#aaa}.rekap .nunggak b{color:#ff5252}
-.searchbox{background:#222;border-radius:8px;padding:10px 12px;margin:0 10px 8px;display:flex;gap:10px;color:#aaa}.searchbox input{background:transparent;border:none;outline:none;color:#fff;width:100%;font-size:15px}
-.wrap{overflow:auto;transform-origin:0 0}table{border-collapse:collapse;width:100%;min-width:920px;font-size:13px}th{position:sticky;top:0;background:#1e1e1e;padding:10px 6px;text-align:center;border:1px solid #333;white-space:nowrap}td{padding:8px 6px;border:1px solid #333;text-align:center;min-width:58px;outline:none}td.nama-cell{text-align:left;min-width:150px}td.alamat-cell{text-align:left;min-width:210px;color:#ccc;padding:4px}td.num{color:#ddd;cursor:text}td[contenteditable]:focus{background:#2c3e50 !important;box-shadow:inset 0 0 0 2px #2196f3}td.nol{background:#3d0d0d !important;color:#ff8a80 !important;font-weight:bold}.pink{background:#e91e63 !important}.blue{background:#2196f3 !important}.purple{background:#673ab7 !important}.total td{background:#222;font-weight:bold}
-.wa{background:#25D366;color:#fff;border:none;padding:6px 10px;border-radius:20px;font-size:11px;cursor:pointer}.hapus{background:#444;color:#fff;border:none;padding:6px 9px;border-radius:50%;cursor:pointer}.warnaBtn,.editBtn{background:#333;color:#fff;border:none;padding:6px 9px;border-radius:20px;font-size:12px;cursor:pointer}.editBtn{background:#1976d2}.btn-status{border:none;padding:6px 10px;border-radius:20px;font-size:11px;cursor:pointer;font-weight:bold}.btn-status.lunas{background:#1b5e20;color:#a5d6a7}.btn-status.nunggak{background:#b71c1c;color:#fff}
-.bottomnav{position:fixed;bottom:0;left:0;right:0;background:#1a1a1a;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:1px solid #333;z-index:15}.bottomnav button{background:none;border:none;color:#aaa;display:flex;flex-direction:column;gap:3px;font-size:11px;cursor:pointer}.bottomnav button.active{color:#fff}.bottomnav button.active span{background:#2196f3;color:#fff;padding:6px 16px;border-radius:20px}
-.fab{position:fixed;bottom:85px;right:16px;background:#2196f3;color:#fff;border:none;width:56px;height:56px;border-radius:50%;font-size:28px;cursor:pointer;z-index:5}.fab2{position:fixed;bottom:85px;left:16px;background:#ff9800;color:#fff;border:none;padding:12px 16px;border-radius:30px;font-size:13px;font-weight:bold;cursor:pointer;z-index:5}
-.zoom-float{position:fixed;bottom:150px;right:16px;display:flex;flex-direction:column;gap:6px;z-index:5}.zoom-float button{background:#222;color:#fff;border:1px solid #444;width:44px;height:44px;border-radius:50%;font-size:18px;cursor:pointer}.zoom-float .zoom-label{background:#2196f3;color:#fff;font-size:11px;font-weight:bold;padding:4px 0;border-radius:12px;width:44px;text-align:center;cursor:pointer}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:flex-end;justify-content:center;z-index:20}.modal.open{display:flex}.sheet{background:#222;width:100%;max-width:520px;border-radius:16px 16px 0 0;padding:20px;max-height:90vh;overflow:auto}.sheet label{display:block;font-size:12px;color:#aaa;margin-top:8px}.sheet input,.sheet select,.sheet textarea{width:100%;padding:11px;background:#333;border:1px solid #444;border-radius:8px;color:#fff;margin:4px 0;font-size:14px}.sheet textarea{min-height:120px;font-family:monospace;font-size:12px}.sheet button{width:100%;padding:12px;background:#2196f3;border:none;border-radius:8px;color:#fff;font-weight:bold;margin-top:10px;cursor:pointer}
-.empty{padding:30px 16px;text-align:center;color:#888}.page{display:none}.page.show{display:block}
-.nunggak-head{padding:10px;display:flex;gap:8px;flex-wrap:wrap}.nunggak-head div{background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:12px;flex:1;min-width:130px;text-align:center}.nunggak-head b{font-size:18px;color:#ff5252}.nunggak-head small{color:#aaa}
-.nunggak-card{background:#1e1e1e;border:1px solid #333;border-left:4px solid #ff5252;border-radius:10px;padding:12px;margin:0 10px 10px}.nunggak-card .bulan-nunggak{color:#ff8a80;font-size:13px;margin:6px 0}.nunggak-card .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.nunggak-card .row button{padding:9px 14px;border:none;border-radius:20px;font-size:12px;cursor:pointer;font-weight:bold}.btn-wa{background:#25D366;color:#fff}.btn-edit{background:#1976d2;color:#fff}.btn-lihat{background:#333;color:#fff}
-.alamat-wrap{display:flex;gap:4px;flex-direction:column}.alamat-text{color:#90caf9;text-decoration:underline;cursor:pointer;font-size:12px}.alamat-text.kosong{color:#888;text-decoration:none}.pin-badge{font-size:11px;padding:3px 8px;border-radius:12px;font-weight:bold}.pin-ok{background:#1b5e20;color:#a5d6a7}.pin-belum{background:#333;color:#aaa}.alamat-btns{display:flex;gap:4px}.alamat-btn{background:#333;color:#fff;border:none;padding:5px 9px;border-radius:20px;font-size:11px;cursor:pointer}.alamat-btn.map{background:#4285F4}.alamat-btn.pin{background:#2e7d32}
-.bulan-check{display:grid;grid-template-columns:1fr 1fr;gap:6px}.bulan-check label{display:flex;gap:8px;background:#333;border:1px solid #444;border-radius:8px;padding:9px;font-size:13px;cursor:pointer;margin:0}.bulan-check label.checked{background:#3d0d0d;border-color:#ff5252;color:#ff8a80}.bulan-check input{width:auto;margin:0}
-.month-filter{display:flex;gap:6px;overflow:auto;padding:0 10px 10px}.month-filter button{flex-shrink:0;background:#222;color:#aaa;border:1px solid #333;padding:7px 12px;border-radius:20px;font-size:12px;cursor:pointer}.month-filter button.active{background:#ff5252;color:#fff}
-.zoom-slider{width:100%;accent-color:#2196f3}
-</style></head>
-<body>
-<div class="topbar"><h2 id="judulTop"Billing G-Acces>/h2><div class="zoom-bar"><button onclick="zoomOut()">−</button><span id="zoomLabel" onclick="resetZoom()">100%</span><button onclick="zoomIn()">+</button></div><span class="x" onclick="resetFilter()">✕ Reset</span></div>
-<div class="pages-bar" id="pagesBar"></div>
-<div class="page-manage"><button class="backup" onclick="openBackupModal()">💾 Backup / Pindah HP</button><button class="restore" onclick="openRestoreModal()">♻️ Restore</button><button id="btnAutoTunggak" onclick="toggleAutoTunggak()">⚙️ Tunggakan</button><button onclick="renamePage()">✎ Ganti Nama</button><button onclick="duplicatePage()">📄 Duplikat</button><button class="danger" onclick="hapusPage()">🗑 Hapus Halaman</button><span id="pageInfo" style="color:#888;font-size:11px;align-self:center"></span></div>
-<div id="infoTunggak" style="display:none"></div>
-<div style="background:#222;padding:8px 10px;margin:0 10px 8px;border-radius:8px;display:flex;gap:8px;align-items:center"><span style="font-size:12px;white-space:nowrap">🔍 Zoom:</span><input type="range" min="50" max="200" value="100" id="zoomSlider" class="zoom-slider" oninput="setZoom(this.value/100)"><button onclick="resetZoom()" style="background:#333;color:#fff;border:1px solid #444;padding:6px 10px;border-radius:20px;font-size:11px;cursor:pointer;white-space:nowrap">Reset</button></div>
-<div id="pageKas" class="page show"><div class="rekap" id="rekap"></div><div class="searchbox">🔍 <input id="cari" placeholder="Cari nama / alamat..." oninput="onSearchInput()"><span class="clr" id="clrSearch" onclick="clearSearch()">✕</span></div><div id="emptyMsg" class="empty" style="display:none"><b>Belum ada data</b></div><div class="wrap" id="wrapTabel"><table><thead><tr><th>No</th><th>User</th><th>Alamat 📍 Pin</th><th>Januari</th><th>Februari</th><th>Maret</th><th>April</th><th>Mei</th><th>Juni</th><th>Juli</th><th>Agustus</th><th>September</th><th>Oktober</th><th>November</th><th>Desember</th><th>TF</th><th>Status</th><th>Edit</th><th>WA</th><th>Warna</th><th>✕</th></tr></thead><tbody id="tbody"></tbody><tfoot><tr class="total" id="totalRow"></tr></tfoot></table></div><button class="fab2" onclick="tambahBanyak(5)">+ Tambah 5 Baris</button><div class="zoom-float"><button onclick="zoomIn()">+</button><div class="zoom-label" id="zoomLabel2" onclick="resetZoom()">100%</div><button onclick="zoomOut()">−</button></div><button class="fab" onclick="tambahHalaman()">+</button></div>
-<div id="pageNunggak" class="page"><div class="nunggak-head" id="nunggakHead"></div><div style="padding:0 10px 6px;font-size:12px;color:#aaa">Filter per-bulan:</div><div class="month-filter" id="monthFilter"></div><div class="searchbox">🔍 <input id="cariNunggak" placeholder="Cari yang nunggak..." oninput="renderNunggak()"><span class="clr" id="clrSearchNunggak" onclick="clearSearchNunggak()">✕</span></div><div style="padding:0 10px 10px;display:flex;gap:8px;flex-wrap:wrap"><button onclick="waSemuaNunggak()" style="background:#25D366;color:#fff;border:none;padding:10px 14px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer">💬 WA Semua Nunggak</button><button onclick="tandaiSemuaLunas()" style="background:#1b5e20;color:#fff;border:1px solid #2e7d32;padding:10px 14px;border-radius:20px;font-size:12px;cursor:pointer">✅ Tandai Semua Lunas</button></div><div id="listNunggak"></div><div id="emptyNunggak" class="empty" style="display:none"><b style="color:#4caf50;font-size:20px">🎉 Gak ada yang nunggak!</b><br><span id="emptyNunggakText"></span></div></div>
-<div class="bottomnav"><button id="btnPageKas" class="active" onclick="showPage('kas')">📒<span>Billing G-Acces</span></button><button id="btnPageNunggak" onclick="showPage('nunggak')">⚠️<span>Nunggak</span></button><button id="btnNunggak" onclick="filterNunggak()">▼<span>Filter</span></button><button onclick="openModal()">✎<span>Formulir</span></button><button onclick="openBackupModal()">💾<span>Backup</span></button><button onclick="exportCSV()">⋮<span>Excel</span></button></div>
-<div class="modal" id="modalBackup" onclick="if(event.target==this)closeBackupModal()"><div class="sheet"><h3>💾 Backup - Pindah ke HP Lain</h3><div id="backupInfo" style="font-size:13px;color:#aaa;line-height:1.6"></div><label>Kode Backup (buat kirim WA)</label><textarea id="backupText" readonly></textarea><button onclick="buatKodeBackup()" style="background:#2e7d32">📋 Buat Kode Backup</button><button onclick="copyKodeBackup()" style="background:#1976d2">📋 Copy Kode - Kirim WA</button><button onclick="downloadBackupFile()" style="background:#4285F4">⬇️ Download File Backup</button><button onclick="closeBackupModal()" style="background:#444">TUTUP</button></div></div>
-<div class="modal" id="modalRestore" onclick="if(event.target==this)closeRestoreModal()"><div class="sheet"><h3>♻️ Restore di HP Ini</h3><div style="font-size:13px;color:#ff8a80">⚠️ Restore akan mengganti semua data di HP ini. Backup dulu sebelum Restore.</div><label>Pilih File Backup (.json)</label><input type="file" id="fileRestore" accept=".json" onchange="restoreDariFile(event)"><button onclick="document.getElementById('fileRestore').click()" style="background:#ff9800">📂 Pilih File Backup</button><label>Atau Paste Kode dari WA</label><textarea id="restoreText" placeholder="Paste kode BUKUKAS-... di sini"></textarea><button onclick="restoreDariKode()" style="background:#2e7d32">♻️ Restore dari Kode Ini</button><button onclick="closeRestoreModal()" style="background:#444">BATAL</button></div></div>
-<div class="modal" id="modal" onclick="if(event.target==this)closeModal()"><div class="sheet"><h3 id="modalTitle">Tambah User</h3><label>Nama</label><input id="nama"><label>Tunggakan Per Bulan - Centang yang NUNGGAK</label><div class="bulan-check" id="bulanCheck"></div><div style="display:flex;gap:8px"><button type="button" onclick="centangSemuaBulan()" style="background:#333">Centang Semua</button><button type="button" onclick="hapusCentangBulan()" style="background:#1b5e20">Lunas Semua</button></div><label>Alamat</label><input id="alamat"><div style="display:flex;gap:8px"><button type="button" onclick="cekMapsDariForm()" style="background:#4285F4">📍 Cek Maps</button><button type="button" onclick="simpanAlamatDariForm()" style="background:#2e7d32">💾 Simpan Alamat</button></div><div style="background:#1a2e1a;border:1px solid #2e7d32;border-radius:10px;padding:12px;margin-top:12px"><b>📌 Pin Titik Rumah</b><div id="pinInfo" style="font-size:12px;color:#a5d6a7">Belum ada pin.</div><button type="button" onclick="pinLokasiSaya()" style="background:#2e7d32">📍 PIN LOKASI SAYA SEKARANG</button><button type="button" onclick="cekPinDiMaps()" style="background:#4285F4">🗺️ Cek Pin di Maps</button><button type="button" onclick="hapusPin()" style="background:#444">Hapus Pin</button></div><label>No WA</label><input id="nohp"><label>Januari</label><input id="jan" type="number"><label>Februari</label><input id="feb" type="number"><label>Maret</label><input id="mar" type="number"><label>April</label><input id="apr" type="number"><label>Mei</label><input id="mei" type="number"><label>Juni</label><input id="juni" type="number"><label>Juli</label><input id="juli" type="number"><label>Agustus</label><input id="agust" type="number"><label>September</label><input id="sept" type="number"><label>Oktober</label><input id="okt" type="number"><label>November</label><input id="nov" type="number"><label>Desember</label><input id="des" type="number"><label>TF</label><input id="tf" type="number"><label>Warna</label><select id="warna"><option value="">Biasa</option><option value="pink">Pink</option><option value="blue">Biru</option><option value="purple">Ungu</option></select><button id="btnSimpanModal" onclick="simpanDariForm()">SIMPAN</button><button onclick="closeModal()" style="background:#444">BATAL</button></div></div>
-<script>
-const PAGES_KEY="kasBlitarPages_v1";const ZOOM_KEY="kasBlitarZoom";const STORAGE_KEY="kasBlitarKosong";const bulan=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember","TF"];const warnaUrutan=["","pink","blue","purple"];
-let pages=[];let currentPageIndex=0;let showNunggak=false;let editIndex=-1;let currentPage="kas";let tempLat=null;let tempLng=null;let filterBulanNunggak=-1;let zoomLevel=1;
-function getData(){return pages[currentPageIndex].data}function isAutoTunggak(){return pages[currentPageIndex].autoNunggak!==false}
-function toggleAutoTunggak(){let p=pages[currentPageIndex];p.autoNunggak=!isAutoTunggak();savePages();renderPagesBar();render();alert(p.autoNunggak?"Tunggakan jadi OTOMATIS":"Tunggakan jadi MANUAL PER-BULAN. Double-klik kotak bulan.")}
-function updateAutoBtn(){let b=document.getElementById("btnAutoTunggak");let i=document.getElementById("infoTunggak");if(isAutoTunggak()){b.textContent="⚙️ Tunggakan: Otomatis Per-Bulan";b.className="tunggak-on";i.innerHTML="📒 <b style='color:#fff'>Tombol + biru = Tambah Halaman</b>. Tunggakan <b style='color:#fff'>Otomatis Per-Bulan</b>. Backup: klik 💾 Backup. Zoom: + / - di atas."}else{b.textContent="⚙️ Tunggakan: Manual Per-Bulan";b.className="tunggak-off";i.innerHTML="✅ <b style='color:#fff'>Tunggakan MANUAL PER-BULAN.</b> Double-klik kotak bulan untuk tandai ❌ / ✅."}}
-function emptyRows(n){let a=[];for(let k=0;k<n;k++)a.push({nama:"",alamat:"",hp:"",v:[0,0,0,0,0,0,0,0,0,0,0,0,0],w:"",lat:null,lng:null,manualNunggak:false,nunggakBulan:[false,false,false,false,false,false,false,false,false,false,false,false]});return a}
-function ensureNunggakBulan(d){if(!d.nunggakBulan||d.nunggakBulan.length<12)d.nunggakBulan=[false,false,false,false,false,false,false,false,false,false,false,false];return d.nunggakBulan}
-function renderPagesBar(){let bar=document.getElementById("pagesBar");bar.innerHTML=pages.map((p,i)=>{let c=p.data.filter(d=>d.nama.trim()!="").length;let n=p.data.filter(d=>d.nama.trim()!=""&&isNunggak(d)).length;return `<div class="page-chip ${i===currentPageIndex?'active':''}" onclick="pindahHalaman(${i})">${p.nama} <span>(${c} org${n>0?' • '+n+' nunggak':''})</span></div>`}).join("")+`<div class="page-chip" onclick="tambahHalaman()" style="background:#2196f3;color:#fff">+ Halaman Baru</div>`;document.getElementById("pageInfo").textContent="Halaman "+(currentPageIndex+1)+" dari "+pages.length+" • "+pages[currentPageIndex].nama;document.getElementById("judulTop").textContent=currentPage=="nunggak"?"Nunggak - "+pages[currentPageIndex].nama:"Billing G-Acces - "+pages[currentPageIndex].nama;updateAutoBtn()}
-function pindahHalaman(i){currentPageIndex=i;filterBulanNunggak=-1;showNunggak=false;document.getElementById("btnNunggak").classList.remove("filter-on");document.getElementById("cari").value="";document.getElementById("cariNunggak").value="";renderPagesBar();render()}
-function tambahHalaman(){let nama=prompt("Nama halaman baru:","Halaman "+(pages.length+1));if(nama===null)return;nama=nama.trim()||("Halaman "+(pages.length+1));pages.push({nama:nama,data:emptyRows(5),autoNunggak:true});savePages();renderPagesBar();render();alert("Halaman baru '"+nama+"' dibuat!")}
-function renamePage(){let b=prompt("Ganti nama halaman:",pages[currentPageIndex].nama);if(b===null)return;b=b.trim();if(!b)return;pages[currentPageIndex].nama=b;savePages();renderPagesBar();render()}
-function duplicatePage(){if(!confirm("Duplikat halaman ini?"))return;let c=JSON.parse(JSON.stringify(pages[currentPageIndex]));c.nama=pages[currentPageIndex].nama+" (Copy)";pages.push(c);currentPageIndex=pages.length-1;savePages();renderPagesBar();render()}
-function hapusPage(){if(pages.length<=1){alert("Tidak bisa hapus, tinggal 1 halaman.");return}if(!confirm("Hapus halaman '"+pages[currentPageIndex].nama+"'?"))return;pages.splice(currentPageIndex,1);if(currentPageIndex>=pages.length)currentPageIndex=pages.length-1;savePages();renderPagesBar();render()}
-function savePages(){localStorage.setItem(PAGES_KEY,JSON.stringify({pages:pages,current:currentPageIndex}))}
-function loadPages(){let raw=localStorage.getItem(PAGES_KEY);if(raw){try{let o=JSON.parse(raw);pages=o.pages||[];currentPageIndex=o.current||0;if(currentPageIndex>=pages.length)currentPageIndex=0}catch(e){pages=[]}}if(!pages||pages.length==0){let old=localStorage.getItem(STORAGE_KEY);let od=[];if(old){try{od=JSON.parse(old)}catch(e){od=[]}od.forEach(d=>{if(!d.alamat)d.alamat="";if(d.lat===undefined)d.lat=null;if(d.lng===undefined)d.lng=null;if(d.manualNunggak===undefined)d.manualNunggak=false;if(!d.nunggakBulan)d.nunggakBulan=[false,false,false,false,false,false,false,false,false,false,false,false];while(d.v.length<13)d.v.push(0)})}if(od.length==0)od=emptyRows(5);pages=[{nama:"Billing G-Acces 1",data:od,autoNunggak:true}]}let z=localStorage.getItem(ZOOM_KEY);if(z){let v=parseFloat(z);if(v>=0.5&&v<=2)zoomLevel=v}}
-function getBackupObject(){return{app:"Billing G-Acces",version:1,tanggalBackup:new Date().toLocaleString('id-ID'),pages:pages,currentPageIndex:currentPageIndex,zoom:zoomLevel}}
-function updateBackupInfo(){let tot=0;pages.forEach(p=>{tot+=p.data.filter(d=>d.nama.trim()!="").length});document.getElementById("backupInfo").innerHTML=`Halaman: <b style="color:#fff">${pages.length}</b> • Orang: <b style="color:#fff">${tot}</b><br>${pages.map(p=>p.nama).join(", ")}<br>${new Date().toLocaleString('id-ID')}`}
-function openBackupModal(){updateBackupInfo();document.getElementById("modalBackup").classList.add("open")}function closeBackupModal(){document.getElementById("modalBackup").classList.remove("open")}function openRestoreModal(){document.getElementById("modalRestore").classList.add("open")}function closeRestoreModal(){document.getElementById("modalRestore").classList.remove("open")}
-function buatKodeBackup(){let kode="BUKUKAS-"+btoa(unescape(encodeURIComponent(JSON.stringify(getBackupObject()))));document.getElementById("backupText").value=kode;return kode}
-function copyKodeBackup(){let k=document.getElementById("backupText").value||buatKodeBackup();navigator.clipboard.writeText(k).then(()=>{alert("Kode sudah di-copy! Kirim lewat WA ke HP baru, lalu di HP baru klik Restore -> Paste Kode.")}).catch(()=>{alert("Tekan lama di kotak kode, pilih Salin.")})}
-function downloadBackupFile(){let blob=new Blob([JSON.stringify(getBackupObject(),null,2)],{type:"application/json"});let a=document.createElement("a");let t=new Date().toISOString().slice(0,10);a.href=URL.createObjectURL(blob);a.download="buku-kas-backup-"+t+".json";a.click();alert("File backup sudah di-download! Kirim file ini ke HP baru lewat WA.")}
-function doRestore(obj){if(!obj||!obj.pages||!Array.isArray(obj.pages)){alert("Backup tidak valid!");return false}if(!confirm("Restore data ini?\nTanggal: "+(obj.tanggalBackup||"-")+"\nHalaman: "+obj.pages.length+"\nData di HP ini akan DIGANTI. Lanjutkan?"))return false;pages=obj.pages;currentPageIndex=obj.currentPageIndex||0;if(currentPageIndex>=pages.length)currentPageIndex=0;if(obj.zoom)zoomLevel=obj.zoom;pages.forEach(p=>{if(p.autoNunggak===undefined)p.autoNunggak=true;if(!p.data)p.data=[];p.data.forEach(d=>{if(!d.alamat)d.alamat="";if(d.lat===undefined)d.lat=null;if(d.lng===undefined)d.lng=null;if(d.manualNunggak===undefined)d.manualNunggak=false;if(!d.nunggakBulan||d.nunggakBulan.length<12)d.nunggakBulan=[false,false,false,false,false,false,false,false,false,false,false,false];if(!d.v)d.v=[0,0,0,0,0,0,0,0,0,0,0,0,0];while(d.v.length<13)d.v.push(0)})});savePages();localStorage.setItem(ZOOM_KEY,String(zoomLevel));closeRestoreModal();closeBackupModal();renderPagesBar();render();applyZoom();alert("✅ RESTORE BERHASIL!");return true}
-function restoreDariKode(){let kode=document.getElementById("restoreText").value.trim();if(!kode){alert("Paste kode dulu!");return}try{let i=kode.indexOf("BUKUKAS-");if(i>=0)kode=kode.slice(i);kode=kode.replace(/^BUKUKAS-/,"").trim();let obj=JSON.parse(decodeURIComponent(escape(atob(kode))));doRestore(obj)}catch(e){alert("Gagal baca kode! Pastikan kode lengkap, tidak kepotong. Kalau kepotong, pakai cara File.")}}
-function restoreDariFile(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){try{let o=JSON.parse(ev.target.result);if(typeof o==="string"&&o.startsWith("BUKUKAS-"))o=JSON.parse(decodeURIComponent(escape(atob(o.replace(/^BUKUKAS-/,"")))));doRestore(o)}catch(err){alert("File tidak bisa dibaca!")}};r.readAsText(f);e.target.value=""}
-function applyZoom(){let w=document.getElementById("wrapTabel");if(w){w.style.transform="scale("+zoomLevel+")";w.style.width=(100/zoomLevel)+"%"}let p=Math.round(zoomLevel*100)+"%";let a=document.getElementById("zoomLabel");if(a)a.textContent=p;let b=document.getElementById("zoomLabel2");if(b)b.textContent=p;let s=document.getElementById("zoomSlider");if(s)s.value=Math.round(zoomLevel*100);localStorage.setItem(ZOOM_KEY,String(zoomLevel))}
-function zoomIn(){zoomLevel=Math.min(2,zoomLevel+0.1);applyZoom()}function zoomOut(){zoomLevel=Math.max(0.5,zoomLevel-0.1);applyZoom()}function setZoom(v){zoomLevel=Math.min(2,Math.max(0.5,v));applyZoom()}function resetZoom(){zoomLevel=1;applyZoom()}
-let pinchD=0,pinchZ=1;document.addEventListener("touchstart",function(e){if(e.touches.length===2){pinchD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);pinchZ=zoomLevel}},{passive:true});document.addEventListener("touchmove",function(e){if(e.touches.length===2){let d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchD>0)setZoom(pinchZ*(d/pinchD))}},{passive:true});document.addEventListener("wheel",function(e){if(e.ctrlKey){e.preventDefault();if(e.deltaY<0)zoomIn();else zoomOut()}},{passive:false});
-function isBulanNunggak(d,j){if(j>=12)return false;if(isAutoTunggak())return (Number(d.v[j])||0)===0&&d.nama.trim()!=="";else{ensureNunggakBulan(d);return d.nunggakBulan[j]===true}}function getBulanNunggakList(d){let l=[];for(let j=0;j<12;j++)if(isBulanNunggak(d,j))l.push(j);return l}function getBulanLunasList(d){let l=[];for(let j=0;j<12;j++)if(!isBulanNunggak(d,j))l.push(j);return l}function isNunggak(d){if(d.nama.trim()==="")return false;if(isAutoTunggak())return d.v.slice(0,12).some(v=>(Number(v)||0)===0);else{ensureNunggakBulan(d);return d.nunggakBulan.some(v=>v===true)||d.manualNunggak===true}}
-function toggleBulanNunggak(i,j){let d=getData()[i];if(!d.nama.trim()){alert("Isi nama dulu!");return}if(isAutoTunggak()){alert("Mode masih OTOMATIS. Ubah ke MANUAL dulu lewat ⚙️.");return}ensureNunggakBulan(d);d.nunggakBulan[j]=!d.nunggakBulan[j];d.manualNunggak=d.nunggakBulan.some(v=>v);savePages();render()}
-function toggleStatus(i){let d=getData()[i];if(!d.nama.trim()){alert("Isi nama dulu!");return}if(isAutoTunggak()){alert("Mode OTOMATIS: status ikut nominal 0.");return}ensureNunggakBulan(d);if(isNunggak(d)){d.nunggakBulan=[false,false,false,false,false,false,false,false,false,false,false,false];d.manualNunggak=false}else{d.nunggakBulan=d.v.slice(0,12).map(v=>(Number(v)||0)===0);if(!d.nunggakBulan.some(v=>v))d.nunggakBulan=[true,true,true,true,true,true,true,true,true,true,true,true];d.manualNunggak=true}savePages();render()}
-function tandaiSemuaLunas(){if(!confirm("Tandai semua jadi LUNAS?"))return;getData().forEach(d=>{ensureNunggakBulan(d);d.nunggakBulan=[false,false,false,false,false,false,false,false,false,false,false,false];d.manualNunggak=false});savePages();render()}
-function setFilterBulan(j){filterBulanNunggak=j;renderNunggak()}function renderMonthFilter(){let h=`<button class="${filterBulanNunggak===-1?'active':''}" onclick="setFilterBulan(-1)">Semua Bulan</button>`;bulan.slice(0,12).forEach((b,j)=>{let c=getData().filter(d=>d.nama.trim()!=""&&isBulanNunggak(d,j)).length;h+=`<button class="${filterBulanNunggak===j?'active':''}" onclick="setFilterBulan(${j})">${b} (${c})</button>`});document.getElementById("monthFilter").innerHTML=h}
-function getMapsLink(d){if(d.lat&&d.lng)return "https://www.google.com/maps/search/?api=1&query="+d.lat+","+d.lng;if(d.alamat&&d.alamat.trim())return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(d.alamat+", Blitar");return null}
-function klikAlamat(i){let d=getData()[i];if(d.lat&&d.lng){window.open(getMapsLink(d),"_blank");return}if(!d.alamat||!d.alamat.trim()){let b=prompt("Isi alamat untuk "+(d.nama||"user ini")+":","");if(b!==null&&b.trim()!==""){d.alamat=b.trim();savePages();render()}}else{window.open(getMapsLink(d),"_blank")}}
-function editAlamat(i){let d=getData()[i];let b=prompt("Edit alamat:",d.alamat||"");if(b!==null){d.alamat=b.trim();savePages();render()}}
-function pinLokasiDiTabel(i){if(!confirm("Mas lagi di depan rumah "+(getData()[i].nama||"orang ini")+" sekarang?"))return;pinLokasiUntukIndex(i)}
-function pinLokasiUntukIndex(i){if(!navigator.geolocation){alert("HP tidak support GPS.");return}navigator.geolocation.getCurrentPosition((pos)=>{let d=getData()[i];d.lat=pos.coords.latitude;d.lng=pos.coords.longitude;savePages();render();if(editIndex===i){tempLat=d.lat;tempLng=d.lng;updatePinInfo()}alert("✅ PIN TERSIMPAN!")},()=>{alert("Gagal ambil lokasi. Nyalakan GPS, coba di luar rumah.")},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}
-function pinLokasiSaya(){if(editIndex>=0){pinLokasiUntukIndex(editIndex)}else{if(!navigator.geolocation){alert("HP tidak support GPS.");return}document.getElementById("pinInfo").textContent="⏳ Lagi ngambil GPS...";navigator.geolocation.getCurrentPosition((pos)=>{tempLat=pos.coords.latitude;tempLng=pos.coords.longitude;updatePinInfo();alert("✅ PIN SEMENTARA tersimpan. Klik SIMPAN.")},()=>{alert("Gagal ambil lokasi.")},{enableHighAccuracy:true,timeout:15000,maximumAge:0})}}
-function updatePinInfo(){let el=document.getElementById("pinInfo");if(!el)return;let lat=tempLat,lng=tempLng;let d=getData();if(editIndex>=0&&d[editIndex]&&d[editIndex].lat){lat=d[editIndex].lat;lng=d[editIndex].lng}if(lat&&lng)el.innerHTML="✅ Sudah di-Pin: "+lat.toFixed(6)+", "+lng.toFixed(6);else el.textContent="Belum ada pin."}
-function cekPinDiMaps(){let lat=tempLat,lng=tempLng;let a=document.getElementById("alamat").value.trim();let d=getData();if(editIndex>=0&&d[editIndex]&&d[editIndex].lat){lat=d[editIndex].lat;lng=d[editIndex].lng}if(lat&&lng)window.open("https://www.google.com/maps/search/?api=1&query="+lat+","+lng,"_blank");else if(a)window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+", Blitar"),"_blank");else alert("Belum ada pin.")}
-function hapusPin(){if(!confirm("Hapus pin?"))return;tempLat=null;tempLng=null;let d=getData();if(editIndex>=0&&d[editIndex]){d[editIndex].lat=null;d[editIndex].lng=null;savePages()}updatePinInfo();render()}
-function cekMapsDariForm(){let a=document.getElementById("alamat").value.trim();let d=getData()[editIndex];if(d&&(d.lat||a))window.open(getMapsLink(d)||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+", Blitar"),"_blank");else if(a)window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(a+", Blitar"),"_blank");else alert("Isi alamat dulu!")}
-function simpanAlamatDariForm(){let a=document.getElementById("alamat").value.trim();if(!a){alert("Isi alamat dulu!");return}if(editIndex>=0){let d=getData()[editIndex];d.alamat=a;if(tempLat&&tempLng){d.lat=tempLat;d.lng=tempLng}savePages();render();alert("Alamat tersimpan.")}else alert("Klik SIMPAN di bawah.")}
-function showPage(p){currentPage=p;document.getElementById("pageKas").classList.toggle("show",p=="kas");document.getElementById("pageNunggak").classList.toggle("show",p=="nunggak");document.getElementById("btnPageKas").classList.toggle("active",p=="kas");document.getElementById("btnPageNunggak").classList.toggle("nunggak-on",p=="nunggak");renderPagesBar();if(p=="nunggak")renderNunggak();else render();window.scrollTo({top:0})}
-function getNunggakList(){return getData().filter(d=>d.nama.trim()!=""&&isNunggak(d))}
-function renderNunggak(){renderMonthFilter();let data=getData();let f=(document.getElementById("cariNunggak").value||"").toLowerCase().trim();let list=getNunggakList().filter(d=>!f||d.nama.toLowerCase().includes(f)||(d.alamat||"").toLowerCase().includes(f));if(filterBulanNunggak!==-1)list=list.filter(d=>isBulanNunggak(d,filterBulanNunggak));list.sort((a,b)=>getBulanNunggakList(b).length-getBulanNunggakList(a).length);let tot=getNunggakList().length;let totB=0;getNunggakList().forEach(d=>{totB+=getBulanNunggakList(d).length});let ft=filterBulanNunggak===-1?"Semua Bulan":bulan[filterBulanNunggak];document.getElementById("nunggakHead").innerHTML=`<div><small>${pages[currentPageIndex].nama} • ${isAutoTunggak()?"Otomatis":"Manual"} • ${ft}</small><br><b>${filterBulanNunggak===-1?tot+" orang nunggak":list.length+" orang nunggak di "+bulan[filterBulanNunggak]}</b><br><small>dari ${data.filter(d=>d.nama.trim()!="").length} user</small></div><div><small>Total Bulan Nunggak</small><br><b>${totB} bulan</b></div><div><small>Lunas Semua</small><br><b style="color:#4caf50">${data.filter(d=>d.nama.trim()!=""&&!isNunggak(d)).length} orang</b></div>`;document.getElementById("emptyNunggak").style.display=list.length==0?"block":"none";document.getElementById("emptyNunggakText").textContent=filterBulanNunggak===-1?"Semua sudah lunas.":"Gak ada yang nunggak di "+bulan[filterBulanNunggak]+".";document.getElementById("listNunggak").innerHTML=list.map(d=>{let idx=data.indexOf(d);let blm=getBulanNunggakList(d).map(j=>bulan[j]);let bt=filterBulanNunggak!==-1?bulan[filterBulanNunggak]:blm.join(", ");let s=getBulanLunasList(d).map(j=>bulan[j]).join(", ");return `<div class="nunggak-card"><b>${d.nama}</b> (${blm.length} bln)<br><div style="color:#90caf9;cursor:pointer;text-decoration:underline" onclick="klikAlamat(${idx})">${d.alamat||"Klik untuk isi alamat"}</div><div class="bulan-nunggak">❌ Nunggak: <b>${bt}</b><br>✅ Lunas: ${s||"-"}<br>TF: Rp ${(d.v[12]||0).toLocaleString('id-ID')}</div><div class="row"><button class="btn-wa" onclick="waPerBulan(${idx})">💬 WA Tagih ${bt}</button><button class="btn-edit" onclick="openEditModal(${idx})">✎ Edit</button><button style="background:#1b5e20;color:#fff" onclick="tandaiLunasPerOrang(${idx})">✅ Lunas Semua</button></div></div>`}).join("")}
-function tandaiLunasPerOrang(i){let d=getData()[i];if(!confirm("Tandai "+(d.nama||"orang ini")+" LUNAS semua bulan?"))return;ensureNunggakBulan(d);d.nunggakBulan=[false,false,false,false,false,false,false,false,false,false,false,false];d.manualNunggak=false;savePages();render()}
-function clearSearchNunggak(){document.getElementById("cariNunggak").value="";renderNunggak()}
-function waSemuaNunggak(){let l=getNunggakList();if(l.length==0){alert("Gak ada yang nunggak!");return}let t="*NUNGGAK PER-BULAN - "+pages[currentPageIndex].nama+"*\n\n"+l.map(d=>{let b=getBulanNunggakList(d).map(j=>bulan[j]).join(", ");return "• "+d.nama+" - Nunggak: "+b+" | Maps: "+(getMapsLink(d)||"")}).join("\n");navigator.clipboard.writeText(t);alert("Sudah di-copy!")}
-function parseAngka(s){let c=String(s||"").replace(/[^\d]/g,"");return c?parseInt(c,10):0}function formatWA(n){let c=String(n||"").replace(/[^\d]/g,"");if(c.startsWith("0"))c="62"+c.slice(1);return c}function saveData(){savePages()}
-function updateRowNol(tr,d){let h=d.nama.trim()!=="";tr.querySelectorAll("td.num").forEach((td,j)=>{if(j<12&&h&&isBulanNunggak(d,j))td.classList.add("nol");else td.classList.remove("nol");if(j===12)td.classList.remove("nol")})}
-function updateSummary(){let data=getData();let f=document.getElementById("cari").value.toLowerCase().trim();let tot=[0,0,0,0,0,0,0,0,0,0,0,0,0];let nc=[0,0,0,0,0,0,0,0,0,0,0,0,0];data.forEach(d=>{if(f&&!d.nama.toLowerCase().includes(f)&&!(d.alamat||"").toLowerCase().includes(f))return;if(showNunggak&&!isNunggak(d))return;let h=d.nama.trim()!=="";d.v.forEach((v,j)=>{tot[j]+=Number(v)||0;if(j<12&&h&&isBulanNunggak(d,j))nc[j]++})});document.getElementById("totalRow").innerHTML=`<td></td><td>TOTAL</td><td></td>`+tot.map(v=>`<td>${v.toLocaleString('id-ID')}</td>`).join("")+`<td></td><td></td><td></td><td></td><td></td>`;document.getElementById("rekap").innerHTML=bulan.map((b,j)=>{if(j===12)return `<div><small>${b}</small><br><b>Rp ${tot[j].toLocaleString('id-ID')}</b></div>`;return `<div class="${nc[j]>0?'nunggak':''}"><small>${b}</small><br><b>Rp ${tot[j].toLocaleString('id-ID')}</b><br><small>${nc[j]} nunggak di ${b}</small></div>`}).join("")}
-function render(){let data=getData();let f=document.getElementById("cari").value.toLowerCase().trim();let tb=document.getElementById("tbody");tb.innerHTML="";let shown=0;data.forEach((d,i)=>{if(!d.alamat)d.alamat="";if(d.manualNunggak===undefined)d.manualNunggak=false;ensureNunggakBulan(d);if(f&&!d.nama.toLowerCase().includes(f)&&!d.alamat.toLowerCase().includes(f))return;if(showNunggak&&!isNunggak(d))return;shown++;let tr=document.createElement("tr");if(d.w)tr.className=d.w;let tdNo=document.createElement("td");tdNo.textContent=i+1;tr.appendChild(tdNo);let tdNama=document.createElement("td");tdNama.className="nama-cell";tdNama.contentEditable="true";tdNama.textContent=d.nama;tdNama.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tdNama.blur()}});tdNama.addEventListener("input",()=>{data[i].nama=tdNama.textContent.trim();updateRowNol(tr,data[i]);savePages();updateSummary();renderPagesBar()});tdNama.addEventListener("blur",()=>{data[i].nama=tdNama.textContent.trim();tdNama.textContent=data[i].nama;updateRowNol(tr,data[i]);savePages();updateSummary()});tr.appendChild(tdNama);let tdA=document.createElement("td");tdA.className="alamat-cell";let w=document.createElement("div");w.className="alamat-wrap";let sa=document.createElement("span");sa.className="alamat-text"+(!d.alamat?" kosong":"");sa.textContent=d.alamat||"Klik untuk isi alamat";sa.onclick=()=>klikAlamat(i);let badge=document.createElement("span");badge.className="pin-badge "+((d.lat&&d.lng)?"pin-ok":"pin-belum");badge.textContent=(d.lat&&d.lng)?"📌 Sudah di-Pin":"Belum di-Pin";let bs=document.createElement("div");bs.className="alamat-btns";let bm=document.createElement("button");bm.className="alamat-btn map";bm.textContent="📍 Maps";bm.onclick=(e)=>{e.stopPropagation();klikAlamat(i)};let bp=document.createElement("button");bp.className="alamat-btn pin";bp.textContent="📌 Pin Di Sini";bp.onclick=(e)=>{e.stopPropagation();pinLokasiDiTabel(i)};let be=document.createElement("button");be.className="alamat-btn";be.textContent="✎ Edit";be.onclick=(e)=>{e.stopPropagation();editAlamat(i)};bs.appendChild(bm);bs.appendChild(bp);bs.appendChild(be);w.appendChild(sa);w.appendChild(badge);w.appendChild(bs);tdA.appendChild(w);tr.appendChild(tdA);d.v.forEach((val,j)=>{let td=document.createElement("td");td.className="num";td.contentEditable="true";td.inputMode="numeric";td.textContent=val==0?"":Number(val).toLocaleString('id-ID');td.addEventListener("focus",()=>{let c=Number(data[i].v[j])||0;td.textContent=c===0?"":String(c)});td.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();td.blur()}});td.addEventListener("dblclick",(e)=>{e.preventDefault();if(j<12)toggleBulanNunggak(i,j)});td.addEventListener("blur",()=>{let n=parseAngka(td.textContent);data[i].v[j]=n;td.textContent=n===0?"":n.toLocaleString('id-ID');updateRowNol(tr,data[i]);savePages();updateSummary();renderPagesBar();render()});tr.appendChild(td)});updateRowNol(tr,d);let ts=document.createElement("td");let bst=document.createElement("button");let bc=getBulanNunggakList(d).length;let isn=isNunggak(d);bst.className="btn-status "+(isn?"nunggak":"lunas");bst.textContent=isn?`❌ NUNGGAK (${bc} bln)`:"✅ LUNAS";bst.onclick=()=>toggleStatus(i);ts.appendChild(bst);tr.appendChild(ts);let te=document.createElement("td");let be2=document.createElement("button");be2.className="editBtn";be2.textContent="✎";be2.onclick=()=>openEditModal(i);te.appendChild(be2);tr.appendChild(te);let tw=document.createElement("td");let bw=document.createElement("button");bw.className="wa";bw.textContent="WA 💬";bw.onclick=()=>wa(i);tw.appendChild(bw);tr.appendChild(tw);let tw2=document.createElement("td");let bw2=document.createElement("button");bw2.className="warnaBtn";bw2.textContent="🎨";bw2.onclick=()=>{let idx=warnaUrutan.indexOf(data[i].w||"");data[i].w=warnaUrutan[(idx+1)%warnaUrutan.length];tr.className=data[i].w;savePages()};tw2.appendChild(bw2);tr.appendChild(tw2);let th=document.createElement("td");let bh=document.createElement("button");bh.className="hapus";bh.textContent="✕";bh.onclick=()=>hapus(i);th.appendChild(bh);tr.appendChild(th);tb.appendChild(tr)});document.getElementById("emptyMsg").style.display=shown===0?"block":"none";updateSummary();savePages();renderPagesBar();applyZoom();if(currentPage=="nunggak")renderNunggak()}
-function tambahBanyak(n){let d=getData();for(let k=0;k<n;k++)d.push({nama:"",alamat:"",hp:"",v:[0,0,0,0,0,0,0,0,0,0,0,0,0],w:"",lat:null,lng:null,manualNunggak:false,nunggakBulan:[false,false,false,false,false,false,false,false,false,false,false,false]});savePages();render()}
-function buildBulanCheck(s){let w=document.getElementById("bulanCheck");w.innerHTML=bulan.slice(0,12).map((b,j)=>{let ch=s&&s[j]?"checked":"";return `<label class="${ch?"checked":""}" id="labelBulan${j}"><input type="checkbox" id="cekBulan${j}" ${ch} onchange="document.getElementById('labelBulan${j}').classList.toggle('checked',this.checked)"> ${b}</label>`}).join("")}
-function centangSemuaBulan(){for(let j=0;j<12;j++){let e=document.getElementById("cekBulan"+j);if(e){e.checked=true;document.getElementById("labelBulan"+j).classList.add("checked")}}}function hapusCentangBulan(){for(let j=0;j<12;j++){let e=document.getElementById("cekBulan"+j);if(e){e.checked=false;document.getElementById("labelBulan"+j).classList.remove("checked")}}}
-function openModal(){editIndex=-1;tempLat=null;tempLng=null;document.getElementById("modalTitle").textContent="Tambah User - "+pages[currentPageIndex].nama;document.getElementById("nama").value="";buildBulanCheck([false,false,false,false,false,false,false,false,false,false,false,false]);document.getElementById("alamat").value="";document.getElementById("nohp").value="";["jan","feb","mar","apr","mei","juni","juli","agust","sept","okt","nov","des","tf"].forEach(id=>document.getElementById(id).value="");document.getElementById("warna").value="";document.getElementById("btnSimpanModal").textContent="SIMPAN";document.getElementById("modal").classList.add("open");updatePinInfo()}
-function openEditModal(i){editIndex=i;let d=getData()[i];tempLat=d.lat||null;tempLng=d.lng||null;document.getElementById("modalTitle").textContent="Edit: "+(d.nama||"User");document.getElementById("nama").value=d.nama;ensureNunggakBulan(d);let s=isAutoTunggak()?d.v.slice(0,12).map(v=>(Number(v)||0)===0):d.nunggakBulan.slice();buildBulanCheck(s);document.getElementById("alamat").value=d.alamat||"";document.getElementById("nohp").value=d.hp||"";let ids=["jan","feb","mar","apr","mei","juni","juli","agust","sept","okt","nov","des","tf"];ids.forEach((id,j)=>document.getElementById(id).value=d.v[j]||0);document.getElementById("warna").value=d.w||"";document.getElementById("btnSimpanModal").textContent="SIMPAN PERUBAHAN";document.getElementById("modal").classList.add("open");updatePinInfo()}
-function simpanDariForm(){let data=getData();let nama=document.getElementById("nama").value.trim();let alamat=document.getElementById("alamat").value.trim();let hp=formatWA(document.getElementById("nohp").value);let nb=[];for(let j=0;j<12;j++){let e=document.getElementById("cekBulan"+j);nb.push(e?e.checked:false)}let mn=nb.some(v=>v);let v=[parseAngka(document.getElementById("jan").value),parseAngka(document.getElementById("feb").value),parseAngka(document.getElementById("mar").value),parseAngka(document.getElementById("apr").value),parseAngka(document.getElementById("mei").value),parseAngka(document.getElementById("juni").value),parseAngka(document.getElementById("juli").value),parseAngka(document.getElementById("agust").value),parseAngka(document.getElementById("sept").value),parseAngka(document.getElementById("okt").value),parseAngka(document.getElementById("nov").value),parseAngka(document.getElementById("des").value),parseAngka(document.getElementById("tf").value)];let w=document.getElementById("warna").value;let lat=tempLat,lng=tempLng;if(editIndex>=0){if((lat==null||lng==null)&&data[editIndex].lat){lat=data[editIndex].lat;lng=data[editIndex].lng}data[editIndex]={nama,alamat,hp,v,w,lat,lng,manualNunggak:mn,nunggakBulan:nb}}else{data.push({nama,alamat,hp,v,w,lat,lng,manualNunggak:mn,nunggakBulan:nb})}closeModal();render()}
-function closeModal(){document.getElementById("modal").classList.remove("open")}function hapus(i){let d=getData();if(confirm("Hapus "+(d.nama||"baris ini")+" ?")){d.splice(i,1);savePages();render()}}function filterNunggak(){if(currentPage=="nunggak"){showPage("kas");return}showNunggak=!showNunggak;document.getElementById("btnNunggak").classList.toggle("filter-on",showNunggak);render()}function resetFilter(){document.getElementById("cari").value="";document.getElementById("clrSearch").style.display="none";document.getElementById("cariNunggak").value="";filterBulanNunggak=-1;showNunggak=false;document.getElementById("btnNunggak").classList.remove("filter-on");render()}function onSearchInput(){let v=document.getElementById("cari").value;document.getElementById("clrSearch").style.display=v?"block":"none";render()}function clearSearch(){document.getElementById("cari").value="";document.getElementById("clrSearch").style.display="none";render()}
-function wa(i){let d=getData()[i];if(!d.nama.trim()){alert("Isi nama dulu!");return}let b=getBulanNunggakList(d).map(j=>bulan[j]).join(", ");let m=`Halo ${d.nama}, ini dari Billing G-Acces ${pages[currentPageIndex].nama} 🙏\nAlamat: ${d.alamat||"-"}${getMapsLink(d)?"\nMaps: "+getMapsLink(d):""}\n\nMau ngingetin, bulan ${b||"semua sudah lunas"} masih belum bayar ya.\nTotal masuk: Rp ${d.v.reduce((a,b)=>a+b,0).toLocaleString('id-ID')}`;if(!d.hp){let n=prompt("Masukkan No WA "+d.nama);if(!n)return;d.hp=formatWA(n)}window.open("https://wa.me/"+d.hp+"?text="+encodeURIComponent(m),"_blank")}
-function waPerBulan(i){let d=getData()[i];let idx=getBulanNunggakList(d);if(filterBulanNunggak!==-1)idx=[filterBulanNunggak];let b=idx.map(j=>bulan[j]).join(", ");let m=`Halo ${d.nama}, ini dari Billing G-Acces ${pages[currentPageIndex].nama} 🙏\nAlamat: ${d.alamat||"-"}${getMapsLink(d)?"\nMaps: "+getMapsLink(d):""}\n\nMau ngingetin, bulan ${b} masih belum bayar ya (per-bulan). Boleh TF untuk ${b} aja? Terima kasih 🙏`;if(!d.hp){let n=prompt("Masukkan No WA "+d.nama);if(!n)return;d.hp=formatWA(n)}window.open("https://wa.me/"+d.hp+"?text="+encodeURIComponent(m),"_blank")}
-function shareData(){let d=getData();let t="*BUKU KAS*\n\n"+d.filter(x=>x.nama.trim()!="").map(x=>x.nama+" : "+x.v.join(" | ")).join("\n");navigator.clipboard.writeText(t);alert("Sudah di-copy!")}
-function exportCSV(){let d=getData();let csv="Halaman,"+pages[currentPageIndex].nama+"\nUser,Alamat,No WA,Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember,TF,Total,Nunggak Per-Bulan,Lat,Lng,Maps\n"+d.map(x=>'"'+x.nama+'","'+(x.alamat||"")+'",'+x.hp+","+x.v.join(",")+","+x.v.reduce((a,b)=>a+b,0)+',"'+getBulanNunggakList(x).map(j=>bulan[j]).join("; ")+'",'+(x.lat||"")+","+(x.lng||"")+',"' +(getMapsLink(x)||"")+'"').join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="buku-kas.csv";a.click()}
-loadPages();renderPagesBar();render();applyZoom();
-</script>
-<script>
-(function(){
-  var cols=[
-    {n:3,t:"Alamat"},
-    {n:4,t:"Januari"},{n:5,t:"Februari"},{n:6,t:"Maret"},
-    {n:7,t:"April"},{n:8,t:"Mei"},{n:9,t:"Juni"},
-    {n:10,t:"Juli"},{n:11,t:"Agustus"},{n:12,t:"September"},
-    {n:13,t:"Oktober"},{n:14,t:"November"},{n:15,t:"Desember"},
-    {n:16,t:"TF"},{n:17,t:"Status"},{n:18,t:"Edit"},
-    {n:19,t:"WA"},{n:20,t:"Warna"},{n:21,t:"Hapus"}
-  ];
-  var bar=document.createElement("div");
-  bar.style.cssText="display:flex;gap:6px;overflow:auto;padding:0 10px 8px;flex-wrap:wrap";
-  var btn=document.createElement("button");
-  btn.textContent="👁️ Atur Kolom";
-  btn.style.cssText="background:#2196f3;color:#fff;border:none;padding:8px 14px;border-radius:20px;font-size:12px;font-weight:bold;cursor:pointer;flex-shrink:0";
-  var box=document.createElement("div");
-  box.style.cssText="display:none;gap:6px;flex-wrap:wrap;background:#1e1e1e;border:1px solid #333;padding:10px;border-radius:10px;width:100%";
-  btn.onclick=function(){ box.style.display=box.style.display=="none"?"flex":"none"; };
-  bar.appendChild(btn); bar.appendChild(box);
-  var wrap=document.getElementById("wrapTabel");
-  wrap.parentNode.insertBefore(bar,wrap);
-  var st=document.createElement("style"); document.head.appendChild(st);
-  function apply(){
-    var css="";
-    cols.forEach(function(c){
-      var cb=document.getElementById("col"+c.n);
-      if(cb && !cb.checked) css+="#wrapTabel table th:nth-child("+c.n+"),#wrapTabel table td:nth-child("+c.n+"){display:none} ";
-    });
-    st.textContent=css;
-    try{ localStorage.setItem("kasKolom", JSON.stringify(cols.map(function(c){ return document.getElementById("col"+c.n).checked; }))); }catch(e){}
-  }
-  var saved=null;
-  try{ saved=JSON.parse(localStorage.getItem("kasKolom")||"null"); }catch(e){}
-  cols.forEach(function(c,i){
-    var lb=document.createElement("label");
-    lb.style.cssText="display:flex;gap:6px;align-items:center;background:#333;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer";
-    var cb=document.createElement("input"); cb.type="checkbox"; cb.id="col"+c.n;
-    cb.checked = saved ? saved[i] : true;
-    cb.onchange=apply;
-    lb.appendChild(cb);
-    lb.appendChild(document.createTextNode(c.t));
-    box.appendChild(lb);
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BukuKas Billing - Realtime</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-100 min-h-screen pb-20">
+<div class="max-w-md mx-auto p-4">
+  <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-2xl p-5 shadow-lg">
+    <h1 class="text-2xl font-bold">💰 BukuKas Billing</h1>
+    <p class="text-blue-100 text-sm">Realtime • Firebase • Bisa dibagi</p>
+    <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+      <div class="bg-white/20 rounded-xl p-2"><p class="text-xs">Masuk</p><p id="totalMasuk" class="font-bold">Rp 0</p></div>
+      <div class="bg-white/20 rounded-xl p-2"><p class="text-xs">Keluar</p><p id="totalKeluar" class="font-bold">Rp 0</p></div>
+      <div class="bg-white/20 rounded-xl p-2"><p class="text-xs">Saldo</p><p id="saldo" class="font-bold">Rp 0</p></div>
+    </div>
+    <p id="status" class="text-xs mt-2 text-yellow-200">Menghubungkan ke Firebase...</p>
+  </div>
+  <div class="bg-white rounded-2xl p-4 mt-4 shadow"><canvas id="chart" height="120"></canvas></div>
+  <div class="bg-white rounded-2xl p-4 mt-4 shadow">
+    <h2 class="font-bold mb-3">+ Tambah Transaksi</h2>
+    <input id="nama" placeholder="Nama / Keterangan (mis: Bayar WiFi Budi)" class="w-full border rounded-xl p-3 mb-2">
+    <input id="nominal" type="number" placeholder="Nominal (mis: 50000)" class="w-full border rounded-xl p-3 mb-2">
+    <select id="tipe" class="w-full border rounded-xl p-3 mb-2">
+      <option value="masuk">✅ Pemasukan</option>
+      <option value="keluar">❌ Pengeluaran</option>
+    </select>
+    <input id="tanggal" type="date" class="w-full border rounded-xl p-3 mb-3">
+    <button onclick="tambah()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl">SIMPAN & BAGIKAN KE SEMUA HP</button>
+  </div>
+  <div class="bg-white rounded-2xl p-4 mt-4 shadow">
+    <h2 class="font-bold mb-3">📋 Riwayat (Live)</h2>
+    <div id="list" class="space-y-2"><p class="text-center text-slate-400">Memuat data...</p></div>
+  </div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAV4N9Btc3NGD7SqhoEJ7XSoTIrW7NAIgs",
+  authDomain: "billing-buku-kas.firebaseapp.com",
+  projectId: "billing-buku-kas",
+  storageBucket: "billing-buku-kas.firebasestorage.app",
+  messagingSenderId: "461696479193",
+  appId: "1:461696479193:web:e719d3123704b0c6b5f3c8",
+  measurementId: "G-Y2QMVN637G"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const col = collection(db, "transaksi");
+const fmt = n => "Rp " + Number(n||0).toLocaleString("id-ID");
+document.getElementById('tanggal').valueAsDate = new Date();
+let myChart = null;
+function renderChart(masuk, keluar){
+  const ctx = document.getElementById('chart');
+  if(myChart) myChart.destroy();
+  myChart = new Chart(ctx, { type:'doughnut', data:{ labels:['Masuk','Keluar'], datasets:[{ data:[masuk, keluar], backgroundColor:['#22c55e','#ef4444'] }] }, options:{ plugins:{ legend:{ position:'bottom' } } } });
+}
+onSnapshot(query(col, orderBy("createdAt","desc")), (snap)=>{
+  document.getElementById('status').innerText = "● Live - Tersambung (" + snap.size + " data)";
+  document.getElementById('status').className = "text-xs mt-2 text-green-200";
+  let masuk=0, keluar=0, html="";
+  snap.forEach(d=>{
+    const t = d.data();
+    if(t.tipe==="masuk") masuk+=Number(t.nominal); else keluar+=Number(t.nominal);
+    html += `<div class="flex justify-between items-center border rounded-xl p-3"><div><p class="font-bold text-sm">${t.nama||'-'}</p><p class="text-xs text-slate-400">${t.tanggal||''} • ${t.tipe}</p></div><div class="text-right"><p class="font-bold ${t.tipe==='masuk'?'text-green-600':'text-red-600'}">${t.tipe==='masuk'?'+':'-'} ${fmt(t.nominal)}</p><button onclick="hapus('${d.id}')" class="text-xs text-slate-400">Hapus</button></div></div>`;
   });
-  apply();
-})();
+  document.getElementById('list').innerHTML = html || "<p class='text-center text-slate-400'>Belum ada data</p>";
+  document.getElementById('totalMasuk').innerText = fmt(masuk);
+  document.getElementById('totalKeluar').innerText = fmt(keluar);
+  document.getElementById('saldo').innerText = fmt(masuk-keluar);
+  renderChart(masuk, keluar);
+}, (e)=>{ document.getElementById('status').innerText = "Gagal: " + e.message; });
+window.tambah = async ()=>{
+  const nama = document.getElementById('nama').value;
+  const nominal = Number(document.getElementById('nominal').value);
+  const tipe = document.getElementById('tipe').value;
+  const tanggal = document.getElementById('tanggal').value;
+  if(!nama || !nominal) return alert("Isi nama & nominal dulu Bos!");
+  await addDoc(col, { nama, nominal, tipe, tanggal, createdAt: serverTimestamp() });
+  document.getElementById('nama').value=""; document.getElementById('nominal').value="";
+  alert("Tersimpan & langsung muncul di semua HP!");
+};
+window.hapus = async (id)=>{ if(confirm("Hapus?")) await deleteDoc(doc(db,"transaksi",id)); };
 </script>
-<script>
-(function(){
-  var bar=document.querySelector(".page-manage");
-  if(!bar||document.getElementById("btnLaporan"))return;
-  var b=document.createElement("button");
-  b.id="btnLaporan"; b.textContent="📊 Laporan";
-  b.style.cssText="background:#673ab7;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer";
-  b.onclick=openLaporan;
-  bar.appendChild(b);
-  var m=document.createElement("div");
-  m.className="modal"; m.id="modalLaporan";
-  m.onclick=function(e){ if(e.target==m) m.classList.remove("open"); };
-  m.innerHTML='<div class="sheet"><h3>📊 Laporan Bulanan</h3><div id="isiLaporan" style="font-size:13px;line-height:1.7;color:#ddd;white-space:pre-wrap"></div><button onclick="copyLaporan()" style="background:#25D366">📋 Copy ke WA</button><button onclick="window.print()" style="background:#333">🖨️ Print / PDF</button><button onclick="document.getElementById(\'modalLaporan\').classList.remove(\'open\')" style="background:#444">TUTUP</button></div>';
-  document.body.appendChild(m);
-  window._teksLaporan="";
-  function openLaporan(){
-    var data=getData();
-    var list=data.filter(function(d){return d.nama.trim()!=""});
-    var tot=[0,0,0,0,0,0,0,0,0,0,0,0,0];
-    var nunggak=0;
-    list.forEach(function(d){
-      d.v.forEach(function(v,j){ tot[j]+=Number(v)||0; });
-      if(isNunggak(d)) nunggak++;
-    });
-    var t="LAPORAN - "+pages[currentPageIndex].nama+"\nTanggal: "+new Date().toLocaleString('id-ID')+"\n\n";
-    t+="Total Orang: "+list.length+" | Lunas: "+(list.length-nunggak)+" | Nunggak: "+nunggak+"\n\n";
-    t+="PER BULAN:\n";
-    bulan.forEach(function(bn,j){ t+=bn+": Rp "+tot[j].toLocaleString('id-ID')+"\n"; });
-    var grand=tot.reduce(function(a,b){return a+b},0);
-    t+="\nTOTAL MASUK SEMUA: Rp "+grand.toLocaleString('id-ID')+"\n\n";
-    t+="YANG NUNGGAK:\n";
-    var ng=list.filter(function(d){return isNunggak(d)});
-    if(ng.length==0) t+="- Tidak ada, semua lunas 🎉\n";
-    else ng.forEach(function(d){ t+="• "+d.nama+" - Nunggak: "+getBulanNunggakList(d).map(function(j){return bulan[j]}).join(", ")+"\n"; });
-    window._teksLaporan=t;
-    document.getElementById("isiLaporan").textContent=t;
-    m.classList.add("open");
-  }
-  window.copyLaporan=function(){ navigator.clipboard.writeText(window._teksLaporan).then(function(){ alert("Laporan sudah di-copy! Tinggal paste ke WA."); }); };
-})();
-</script>
-<script>
-(function(){
-  var bar=document.querySelector(".page-manage");
-  if(!bar||document.getElementById("btnPengeluaran"))return;
-  var KEY="kasPengeluaran_v1";
-  function load(){ try{return JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){return[]} }
-  function save(a){ localStorage.setItem(KEY,JSON.stringify(a)); }
-  function totalMasuk(){
-    var s=0;
-    try{
-      getData().forEach(function(d){
-        if(d.nama.trim()!="") d.v.forEach(function(v){ s+=Number(v)||0; });
-      });
-    }catch(e){}
-    return s;
-  }
-  function totalKeluar(){
-    var s=0; load().forEach(function(x){ s+=Number(x.nominal)||0; });
-    return s;
-  }
-
-  var b=document.createElement("button");
-  b.id="btnPengeluaran"; b.textContent="💸 Pengeluaran";
-  b.style.cssText="background:#e65100;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer";
-  b.onclick=openModal;
-  bar.appendChild(b);
-
-  var m=document.createElement("div");
-  m.className="modal"; m.id="modalPengeluaran";
-  m.onclick=function(e){ if(e.target==m) m.classList.remove("open"); };
-  m.innerHTML='<div class="sheet"><h3>💸 Pengeluaran</h3><div id="ringkasPengeluaran" style="background:#1a1a1a;border:1px solid #333;border-radius:10px;padding:12px;font-size:13px;line-height:1.7;margin-bottom:10px"></div><label>Tanggal</label><input id="tglKeluar" type="date"><label>Buat Apa?</label><input id="ketKeluar" placeholder="Contoh: Beli air galon, Bayar listrik"><label>Nominal</label><input id="nomKeluar" type="number" placeholder="0"><button onclick="tambahPengeluaran()" style="background:#e65100">➕ TAMBAH PENGELUARAN</button><div id="listPengeluaran" style="margin-top:12px"></div><button onclick="document.getElementById(\'modalPengeluaran\').classList.remove(\'open\')" style="background:#444">TUTUP</button></div>';
-  document.body.appendChild(m);
-
-  function renderList(){
-    var arr=load();
-    var masuk=totalMasuk(), keluar=totalKeluar(), sisa=masuk-keluar;
-    document.getElementById("ringkasPengeluaran").innerHTML="Halaman: <b style='color:#fff'>"+pages[currentPageIndex].nama+"</b><br>Total Masuk: <b style='color:#4caf50'>Rp "+masuk.toLocaleString('id-ID')+"</b><br>Total Keluar: <b style='color:#ff5252'>Rp "+keluar.toLocaleString('id-ID')+"</b><br>SISA KAS: <b style='color:#fff;font-size:16px'>Rp "+sisa.toLocaleString('id-ID')+"</b>";
-    var h="";
-    if(arr.length==0) h='<div style="color:#888;font-size:12px;text-align:center;padding:12px">Belum ada pengeluaran</div>';
-    else {
-      // tampilkan paling baru di atas
-      arr.slice().reverse().forEach(function(x){
-        var idx=arr.indexOf(x);
-        h+='<div style="background:#1e1e1e;border:1px solid #333;border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:center"><div><b>'+x.ket+'</b><br><small style="color:#aaa">'+(x.tanggal||"-")+' • Rp '+(Number(x.nominal)||0).toLocaleString('id-ID')+'</small></div><button onclick="hapusPengeluaran('+idx+')" style="width:auto;padding:6px 10px;background:#444;margin:0">✕</button></div>';
-      });
-    }
-    document.getElementById("listPengeluaran").innerHTML=h;
-  }
-  function openModal(){
-    var t=document.getElementById("tglKeluar");
-    if(t&&!t.value) t.value=new Date().toISOString().slice(0,10);
-    renderList();
-    m.classList.add("open");
-  }
-  window.tambahPengeluaran=function(){
-    var ket=document.getElementById("ketKeluar").value.trim();
-    var nom=parseInt(document.getElementById("nomKeluar").value||"0",10)||0;
-    var tgl=document.getElementById("tglKeluar").value;
-    if(!ket){ alert("Isi dulu buat apa!"); return; }
-    if(!nom){ alert("Isi nominalnya!"); return; }
-    var arr=load(); arr.push({ket:ket,nominal:nom,tanggal:tgl,halaman:pages[currentPageIndex].nama});
-    save(arr);
-    document.getElementById("ketKeluar").value="";
-    document.getElementById("nomKeluar").value="";
-    renderList();
-    alert("✅ Pengeluaran tersimpan! Sisa kas sekarang Rp "+(totalMasuk()-totalKeluar()).toLocaleString('id-ID'));
-  };
-  window.hapusPengeluaran=function(i){
-    if(!confirm("Hapus pengeluaran ini?"))return;
-    var arr=load(); arr.splice(i,1); save(arr); renderList();
-  };
-  // biar Laporan juga ikut ngitung sisa kas kalau mau, simpan fungsi global
-  window.getSisaKas=function(){ return totalMasuk()-totalKeluar(); };
-  window.getTotalKeluar=function(){ return totalKeluar(); };
-})();
-</script>
-<script>
-(function(){
-  var bar=document.querySelector(".page-manage");
-  if(!bar||document.getElementById("btnEarth"))return;
-
-  var b=document.createElement("button");
-  b.id="btnEarth"; b.textContent="🌍 Google Earth";
-  b.style.cssText="background:#0d47a1;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer";
-  b.onclick=openEarth;
-  bar.appendChild(b);
-
-  var m=document.createElement("div");
-  m.className="modal"; m.id="modalEarth";
-  m.onclick=function(e){ if(e.target==m) m.classList.remove("open"); };
-  m.innerHTML='<div class="sheet"><h3>🌍 Sinkron ke Google Earth</h3><div id="infoEarth" style="font-size:13px;line-height:1.7;color:#aaa"></div><button onclick="downloadKML()" style="background:#0d47a1">🌍 Download KML - Buka di Google Earth</button><button onclick="bukaEarthWeb()" style="background:#2e7d32">🗺️ Buka Google Earth Web</button><div style="font-size:12px;color:#888;line-height:1.6;margin-top:8px">Cara pakai:<br>1. Klik Download KML<br>2. Buka file nya, pilih Google Earth<br>3. Semua pin muncul. Merah = Nunggak, Hijau = Lunas<br><br>Kalau pin belum ada, Pin dulu di tabel / Formulir.</div><button onclick="document.getElementById(\'modalEarth\').classList.remove(\'open\')" style="background:#444">TUTUP</button></div>';
-  document.body.appendChild(m);
-
-  function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-
-  function kumpulPin(){
-    var arr=[];
-    pages.forEach(function(p){
-      p.data.forEach(function(d){
-        if(d.nama.trim()=="" ) return;
-        if(!d.lat||!d.lng) return;
-        arr.push({nama:d.nama, alamat:d.alamat||"", halaman:p.nama, lat:d.lat, lng:d.lng, nunggak:isNunggak(d), bulanNunggak:getBulanNunggakList(d).map(function(j){return bulan[j]}).join(", "), total:d.v.reduce(function(a,b){return a+Number(b||0)},0)});
-      });
-    });
-    return arr;
-  }
-
-  function openEarth(){
-    var pins=kumpulPin();
-    var totalSemua=0; pages.forEach(function(p){ p.data.forEach(function(d){ if(d.nama.trim()!=""&&d.lat&&d.lng) totalSemua++; }); });
-    document.getElementById("infoEarth").innerHTML="Total orang yang sudah di-Pin: <b style='color:#fff'>"+pins.length+"</b><br>Yang nunggak: <b style='color:#ff5252'>"+pins.filter(function(x){return x.nunggak}).length+"</b> • Lunas: <b style='color:#4caf50'>"+pins.filter(function(x){return !x.nunggak}).length+"</b><br><br>Kalau masih ada yang 0, berarti belum di-Pin. Pin dulu biar muncul di Earth.";
-    m.classList.add("open");
-  }
-
-  window.downloadKML=function(){
-    var pins=kumpulPin();
-    if(pins.length==0){ alert("Belum ada pin! Pin dulu minimal 1 rumah."); return; }
-    var kml='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Billing G-Acces - Blitar</name>';
-    kml+='<Style id="merah"><IconStyle><Icon><href>http://maps.google.com/mapfiles/ms/icons/red-dot.png</href></Icon></IconStyle></Style>';
-    kml+='<Style id="hijau"><IconStyle><Icon><href>http://maps.google.com/mapfiles/ms/icons/green-dot.png</href></Icon></IconStyle></Style>';
-    pins.forEach(function(p){
-      var desc="Halaman: "+esc(p.halaman)+"\\nAlamat: "+esc(p.alamat)+"\\nStatus: "+(p.nunggak?"NUNGGAK - "+esc(p.bulanNunggak):"LUNAS")+"\\nTotal Masuk: Rp "+p.total.toLocaleString('id-ID');
-      kml+='<Placemark><name>'+esc(p.nama)+'</name><description>'+desc+'</description><styleUrl>#'+(p.nunggak?"merah":"hijau")+'</styleUrl><Point><coordinates>'+p.lng+','+p.lat+',0</coordinates></Point></Placemark>';
-    });
-    kml+='</Document></kml>';
-    var blob=new Blob([kml],{type:"application/vnd.google-earth.kml+xml"});
-    var a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);
-    a.download="buku-kas-earth.kml";
-    a.click();
-    alert("✅ KML sudah di-download! Buka file itu, pilih Google Earth. "+pins.length+" pin akan muncul.");
-  };
-  window.bukaEarthWeb=function(){
-    window.open("https://earth.google.com/web/","_blank");
-  };
-})();
-</script>
-<script>
-(function(){
-  // 1. Tambah input Tgl Bayar di Formulir
-  var btnSimpan=document.getElementById("btnSimpanModal");
-  if(btnSimpan && !document.getElementById("tglBayar")){
-    var lbl=document.createElement("label");
-    lbl.textContent="📅 Tanggal Bayar Terakhir";
-    var inp=document.createElement("input");
-    inp.id="tglBayar"; inp.type="date";
-    btnSimpan.parentNode.insertBefore(lbl, btnSimpan);
-    btnSimpan.parentNode.insertBefore(inp, btnSimpan);
-  }
-
-  // 2. Bungkus simpan biar tgl ke-save
-  var oriSimpan=window.simpanDariForm;
-  var sedangSimpan=false;
-  window.simpanDariForm=function(){
-    if(sedangSimpan){ oriSimpan(); return; }
-    var tgl=document.getElementById("tglBayar") ? document.getElementById("tglBayar").value : "";
-    var idxSebelum=editIndex;
-    sedangSimpan=true;
-    oriSimpan();
-    sedangSimpan=false;
-    // cari index yang baru di-save
-    var data=getData();
-    var idx=idxSebelum>=0 ? idxSebelum : data.length-1;
-    if(data[idx]){
-      // kalau tgl kosong, jangan timpa yang lama
-      if(tgl) data[idx].tglBayar=tgl;
-      if(!data[idx].tglBayar) data[idx].tglBayar=tgl||"";
-      savePages();
-    }
-    render();
-  };
-
-  // 3. Kalau buka Edit, isi tgl lama nya
-  var oriEdit=window.openEditModal;
-  window.openEditModal=function(i){
-    oriEdit(i);
-    setTimeout(function(){
-      var d=getData()[i];
-      var el=document.getElementById("tglBayar");
-      if(el) el.value=d.tglBayar||"";
-    },50);
-  };
-  var oriOpen=window.openModal;
-  window.openModal=function(){
-    oriOpen();
-    setTimeout(function(){
-      var el=document.getElementById("tglBayar");
-      if(el) el.value=new Date().toISOString().slice(0,10);
-    },50);
-  };
-
-  // 4. Tampilkan tgl di bawah nama di tabel
-  var oriRender=window.render;
-  window.render=function(){
-    oriRender();
-    try{
-      var data=getData();
-      var rows=document.querySelectorAll("#tbody tr");
-      rows.forEach(function(tr, urutan){
-        // cari index asli dari No
-        var noCell=tr.children[0];
-        if(!noCell) return;
-        var idx=parseInt(noCell.textContent,10)-1;
-        var d=data[idx];
-        if(!d) return;
-        var namaCell=tr.children[1];
-        if(!namaCell) return;
-        // hapus label lama biar gak dobel
-        var lama=namaCell.querySelector(".tgl-bayar-label");
-        if(lama) lama.remove();
-        if(d.tglBayar){
-          var t=new Date(d.tglBayar+"T00:00:00");
-          var teks=t.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
-          var sp=document.createElement("div");
-          sp.className="tgl-bayar-label";
-          sp.style.cssText="font-size:11px;color:#90caf9;margin-top:2px";
-          sp.textContent="📅 Bayar: "+teks;
-          namaCell.appendChild(sp);
-        }
-      });
-    }catch(e){}
-  };
-
-  // 5. Tampilkan juga di kartu Nunggak
-  var oriRenderNunggak=window.renderNunggak;
-  window.renderNunggak=function(){
-    oriRenderNunggak();
-    try{
-      var cards=document.querySelectorAll(".nunggak-card");
-      cards.forEach(function(card){
-        var nama=card.querySelector("b") ? card.querySelector("b").textContent : "";
-        var data=getData();
-        var d=data.find(function(x){ return x.nama==nama; });
-        if(d && d.tglBayar && !card.querySelector(".tgl-bayar-label")){
-          var t=new Date(d.tglBayar+"T00:00:00");
-          var teks=t.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
-          var div=document.createElement("div");
-          div.className="tgl-bayar-label";
-          div.style.cssText="font-size:12px;color:#90caf9;margin:4px 0";
-          div.textContent="📅 Terakhir Bayar: "+teks;
-          var bulanEl=card.querySelector(".bulan-nunggak");
-          if(bulanEl) bulanEl.parentNode.insertBefore(div, bulanEl);
-          else card.appendChild(div);
-        }
-      });
-    }catch(e){}
-  };
-
-  // 6. Biar WA juga nyebutin tgl bayar
-  var oriWa=window.wa;
-  // tidak di-override, biar aman
-
-  render();
-})();
-</script>
-<script>
-(function(){
-  var bar=document.querySelector(".page-manage");
-  if(!bar||document.getElementById("btnPengingat"))return;
-
-  var b=document.createElement("button");
-  b.id="btnPengingat"; b.textContent="⏰ Pengingat";
-  b.style.cssText="background:#ff9800;color:#fff;border:1px solid #444;padding:6px 12px;border-radius:20px;font-size:11px;cursor:pointer";
-  b.onclick=openPengingat;
-  bar.appendChild(b);
-
-  var m=document.createElement("div");
-  m.className="modal"; m.id="modalPengingat";
-  m.onclick=function(e){ if(e.target==m) m.classList.remove("open"); };
-  m.innerHTML='<div class="sheet"><h3>⏰ Pengingat Bayar</h3><div style="font-size:12px;color:#aaa">Dihitung dari Tgl Bayar Terakhir + 30 hari.<br>Merah = Telat, Kuning = Tinggal 3 hari, Hijau = Masih aman.</div><div id="listPengingat" style="margin-top:12px"></div><button onclick="waSemuaJatuhTempo()" style="background:#25D366">💬 WA Semua Yang Telat / Mau Jatuh Tempo</button><button onclick="document.getElementById(\'modalPengingat\').classList.remove(\'open\')" style="background:#444">TUTUP</button></div>';
-  document.body.appendChild(m);
-
-  function hitung(d){
-    if(!d.tglBayar) return null;
-    var bayar=new Date(d.tglBayar+"T00:00:00");
-    var jatuh=new Date(bayar); jatuh.setDate(jatuh.getDate()+30);
-    var hariIni=new Date(); hariIni.setHours(0,0,0,0);
-    var selisih=Math.floor((jatuh - hariIni)/(1000*60*60*24));
-    return {bayar:bayar, jatuh:jatuh, selisih:selisih};
-  }
-  function fmt(t){ return t.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}); }
-
-  window.getStatusBayar=function(d){
-    var h=hitung(d);
-    if(!h) return {label:"Belum ada Tgl Bayar", warna:"#888", selisih:999};
-    if(h.selisih<0) return {label:"🔴 Telat "+Math.abs(h.selisih)+" hari", warna:"#ff5252", selisih:h.selisih, jatuh:h.jatuh, bayar:h.bayar};
-    if(h.selisih<=3) return {label:"🟡 Jatuh tempo "+h.selisih+" hari lagi", warna:"#ffca28", selisih:h.selisih, jatuh:h.jatuh, bayar:h.bayar};
-    return {label:"🟢 Aman, "+h.selisih+" hari lagi", warna:"#4caf50", selisih:h.selisih, jatuh:h.jatuh, bayar:h.bayar};
-  };
-
-  function openPengingat(){
-    var list=[];
-    pages.forEach(function(p){
-      p.data.forEach(function(d){
-        if(d.nama.trim()=="") return;
-        var s=getStatusBayar(d);
-        list.push({d:d, halaman:p.nama, s:s});
-      });
-    });
-    // yang telat paling atas
-    list.sort(function(a,b){ return a.s.selisih - b.s.selisih; });
-    var h="";
-    if(list.length==0) h='<div style="color:#888;text-align:center;padding:12px">Belum ada data</div>';
-    else list.forEach(function(x){
-      var d=x.d;
-      var info=x.s.jatuh ? "<br><small style='color:#aaa'>Bayar: "+fmt(x.s.bayar)+" • Jatuh tempo: "+fmt(x.s.jatuh)+"</small>" : "<br><small style='color:#aaa'>Isi Tgl Bayar dulu di Edit biar bisa diingetin</small>";
-      h+='<div style="background:#1e1e1e;border:1px solid #333;border-left:4px solid '+x.s.warna+';border-radius:10px;padding:10px;margin-bottom:8px"><b>'+d.nama+'</b> <small style="color:#888">('+x.halaman+')</small><br><b style="color:'+x.s.warna+'">'+x.s.label+'</b>'+info+'<div style="margin-top:8px"><button onclick="waIngatkan(\''+d.nama.replace(/\'/g,"")+'\')" style="background:#25D366;padding:8px 12px">💬 WA Ingatkan</button></div></div>';
-    });
-    document.getElementById("listPengingat").innerHTML=h;
-    m.classList.add("open");
-  }
-
-  window.waIngatkan=function(nama){
-    var d=null, idx=-1;
-    getData().forEach(function(x,i){ if(x.nama==nama){ d=x; idx=i; } });
-    if(!d){ alert("Pindah ke halaman yang benar dulu!"); return; }
-    var s=getStatusBayar(d);
-    var teks="Halo "+d.nama+", ini dari Billing G-Acces "+pages[currentPageIndex].nama+" 🙏\n\n";
-    if(s.selisih<0) teks+="Mau ngingetin, pembayaran terakhir "+fmt(s.bayar)+", sekarang sudah telat "+Math.abs(s.selisih)+" hari ya. Jatuh temponya "+fmt(s.jatuh)+". Boleh dibayar hari ini? 🙏";
-    else if(s.selisih<=3) teks+="Mau ngingetin, pembayaran terakhir "+fmt(s.bayar)+", jatuh temponya tinggal "+s.selisih+" hari lagi ("+fmt(s.jatuh)+"). Boleh dibayar sebelum jatuh tempo ya? 🙏";
-    else teks+="Mau ngingetin aja, jatuh tempo berikutnya "+fmt(s.jatuh)+" ("+s.selisih+" hari lagi). Terima kasih 🙏";
-    if(!d.hp){ var n=prompt("Masukkan No WA "+d.nama); if(!n) return; d.hp=formatWA(n); }
-    window.open("https://wa.me/"+d.hp+"?text="+encodeURIComponent(teks),"_blank");
-  };
-
-  window.waSemuaJatuhTempo=function(){
-    var list=[];
-    getData().forEach(function(d){
-      if(d.nama.trim()=="") return;
-      var s=getStatusBayar(d);
-      if(s.selisih<=3) list.push("• "+d.nama+" - "+s.label+" (Jatuh tempo: "+(s.jatuh?fmt(s.jatuh):"-")+")");
-    });
-    if(list.length==0){ alert("Gak ada yang telat / mau jatuh tempo. Semua aman 🎉"); return; }
-    var t="*PENGINGAT BAYAR - "+pages[currentPageIndex].nama+"*\n\n"+list.join("\n");
-    navigator.clipboard.writeText(t);
-    alert("Sudah di-copy! Tinggal paste ke WA grup / status.");
-  };
-
-  // Tampilkan status di bawah nama di tabel
-  var oriRender=window.render;
-  window.render=function(){
-    oriRender();
-    try{
-      var data=getData();
-      var rows=document.querySelectorAll("#tbody tr");
-      rows.forEach(function(tr){
-        var noCell=tr.children[0];
-        if(!noCell) return;
-        var idx=parseInt(noCell.textContent,10)-1;
-        var d=data[idx];
-        if(!d) return;
-        var namaCell=tr.children[1];
-        if(!namaCell) return;
-        var lama=namaCell.querySelector(".pengingat-label");
-        if(lama) lama.remove();
-        var s=getStatusBayar(d);
-        var sp=document.createElement("div");
-        sp.className="pengingat-label";
-        sp.style.cssText="font-size:11px;color:"+s.warna+";margin-top:2px;font-weight:bold";
-        sp.textContent=s.label;
-        namaCell.appendChild(sp);
-      });
-    }catch(e){}
-  };
-  render();
-})();
-</script>
-<script>
-(function(){
-  // 1. Tambah input Harga di Formulir
-  var btn=document.getElementById("btnSimpanModal");
-  if(btn && !document.getElementById("hargaBulanan")){
-    var lbl=document.createElement("label");
-    lbl.textContent="💰 Harga Bulanan (Rp / Bulan)";
-    var inp=document.createElement("input");
-    inp.id="hargaBulanan"; inp.type="number"; inp.placeholder="Contoh: 20000";
-    btn.parentNode.insertBefore(lbl, btn);
-    btn.parentNode.insertBefore(inp, btn);
-  }
-  // 2. Simpan harga
-  var oriSimpan=window.simpanDariForm;
-  window.simpanDariForm=function(){
-    var h=document.getElementById("hargaBulanan") ? parseInt(document.getElementById("hargaBulanan").value||"0",10)||0 : 0;
-    var idxSebelum=editIndex;
-    oriSimpan();
-    var data=getData();
-    var idx=idxSebelum>=0 ? idxSebelum : data.length-1;
-    if(data[idx]){ data[idx].harga=h; savePages(); }
-  };
-  // 3. Isi harga lama pas Edit
-  var oriEdit=window.openEditModal;
-  window.openEditModal=function(i){
-    oriEdit(i);
-    setTimeout(function(){
-      var d=getData()[i];
-      var el=document.getElementById("hargaBulanan");
-      if(el) el.value=d.harga||"";
-    },50);
-  };
-  // 4. Tampil di bawah nama: Harga + Total Nunggak Rp
-  var oriRender=window.render;
-  window.render=function(){
-    oriRender();
-    try{
-      var data=getData();
-      document.querySelectorAll("#tbody tr").forEach(function(tr){
-        var idx=parseInt(tr.children[0].textContent,10)-1;
-        var d=data[idx]; if(!d) return;
-        var c=tr.children[1]; if(!c) return;
-        var lama=c.querySelector(".harga-label"); if(lama) lama.remove();
-        var jml=getBulanNunggakList(d).length;
-        var tot=(d.harga||0)*jml;
-        var div=document.createElement("div");
-        div.className="harga-label";
-        div.style.cssText="font-size:11px;color:#ffca28;margin-top:2px;font-weight:bold";
-        div.textContent="💰 Harga: Rp "+(d.harga||0).toLocaleString('id-ID')+" /bln • Nunggak: Rp "+tot.toLocaleString('id-ID');
-        c.appendChild(div);
-      });
-    }catch(e){}
-  };
-  render();
-})();
-</script>
-<script>
-(function(){
-  // Hapus yang dobel, sisain 1 aja + bisa diklik buat ganti harga
-  var oriRender=window.render;
-  window.render=function(){
-    oriRender();
-    try{
-      var data=getData();
-      document.querySelectorAll("#tbody tr").forEach(function(tr){
-        var idx=parseInt(tr.children[0].textContent,10)-1;
-        var d=data[idx]; if(!d) return;
-        var c=tr.children[1]; if(!c) return;
-        // hapus SEMUA label harga lama, biar gak dobel
-        c.querySelectorAll(".harga-label").forEach(function(e){ e.remove(); });
-        var jml=getBulanNunggakList(d).length;
-        var tot=(d.harga||0)*jml;
-        var div=document.createElement("div");
-        div.className="harga-label";
-        div.style.cssText="font-size:11px;color:#ffca28;margin-top:2px;font-weight:bold;cursor:pointer";
-        div.textContent="💰 Harga: Rp "+(d.harga||0).toLocaleString('id-ID')+" /bln • Nunggak: Rp "+tot.toLocaleString('id-ID')+" ✎";
-        div.onclick=function(){
-          var v=prompt("Harga Bulanan untuk "+d.nama+" (Rp):", d.harga||"");
-          if(v===null) return;
-          d.harga=parseInt(v.replace(/[^\d]/g,"")||"0",10)||0;
-          savePages(); render();
-        };
-        c.appendChild(div);
-      });
-    }catch(e){}
-  };
-  render();
-})();
-</script>
-<script>
-(function(){
-  var oriRender=window.render;
-  window.render=function(){
-    oriRender();
-    try{
-      var data=getData();
-      document.querySelectorAll("#tbody tr").forEach(function(tr){
-        var idx=parseInt(tr.children[0].textContent,10)-1;
-        var d=data[idx]; if(!d) return;
-        var c=tr.children[1]; if(!c) return;
-        // Kalau nama kosong, sembunyikan semua label bayar / harga
-        if(!d.nama || !d.nama.trim()){
-          c.querySelectorAll(".tgl-bayar-label, .pengingat-label, .harga-label").forEach(function(e){ e.remove(); });
-        } else {
-          // Kalau udah ada nama tapi belum ada Tgl Bayar, sembunyikan juga tulisan "Belum ada Tgl Bayar" nya
-          c.querySelectorAll(".pengingat-label").forEach(function(e){
-            if(e.textContent.includes("Belum ada Tgl Bayar")) e.remove();
-          });
-        }
-      });
-    }catch(e){}
-  };
-  render();
-})();
-</script>
-</body></html>
+</body>
+</html>
