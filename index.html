@@ -672,69 +672,77 @@ loadPages();renderPagesBar();render();applyZoom();
 })();
 </script>
 <script>
-// === SYNC 3 HP - G-ACCES ===
-var SYNC_ROOM = "GACCES-BLITAR-01"; // <-- HARUS SAMA di 3 HP!
+// === SYNC 3 HP V2 - PECAH BIAR MUAT 475 ORG ===
+var SYNC_ROOM = "GACCES-BLITAR-01";
 var SYNC_BUCKET = "GAccesBlitarSync123";
-var SYNC_URL = "https://kvdb.io/" + SYNC_BUCKET + "/" + SYNC_ROOM;
 var syncTerakhir = 0;
 var lagiSync = false;
+var _waktuLokal = 0;
 
+function potongData(arr, ukuran){
+  var hasil=[]; for(var i=0;i<arr.length;i+=ukuran) hasil.push(arr.slice(i,i+ukuran));
+  return hasil;
+}
 async function pushKeCloud(){
   try{
-    var data = {pages: pages, currentPageIndex: currentPageIndex, zoom: zoomLevel, waktu: Date.now(), pengeluaran: JSON.parse(localStorage.getItem("kasPengeluaran_v1")||"[]")};
-    await fetch(SYNC_URL, {method:"POST", body: JSON.stringify(data)});
+    var waktu = Date.now(); _waktuLokal = waktu; syncTerakhir = waktu;
+    // Simpan meta dulu
+    var meta = {waktu:waktu, totalPages: pages.length, currentPageIndex: currentPageIndex, zoom: zoomLevel, pengeluaran: JSON.parse(localStorage.getItem("kasPengeluaran_v1")||"[]"), chunks: []};
+    for(var p=0;p<pages.length;p++){
+      var ch = potongData(pages[p].data, 40);
+      meta.chunks[p] = ch.length;
+      for(var c=0;c<ch.length;c++){
+        await fetch("https://kvdb.io/"+SYNC_BUCKET+"/"+SYNC_ROOM+"_p"+p+"_c"+c, {method:"POST", body: JSON.stringify({nama: pages[p].nama, autoNunggak: pages[p].autoNunggak, data: ch[c]})});
+      }
+    }
+    await fetch("https://kvdb.io/"+SYNC_BUCKET+"/"+SYNC_ROOM+"_META", {method:"POST", body: JSON.stringify(meta)});
   }catch(e){}
 }
 async function tarikDariCloud(){
   if(lagiSync) return;
   try{
-    var r = await fetch(SYNC_URL);
+    var r = await fetch("https://kvdb.io/"+SYNC_BUCKET+"/"+SYNC_ROOM+"_META");
     if(!r.ok) return;
-    var txt = await r.text();
-    if(!txt) return;
-    var obj = JSON.parse(txt);
-    if(!obj || !obj.pages) return;
-    if(obj.waktu <= syncTerakhir) return;
-    if(obj.waktu <= (window._waktuLokal||0)) return;
-    syncTerakhir = obj.waktu;
-    lagiSync = true;
-    pages = obj.pages;
-    currentPageIndex = obj.currentPageIndex||0;
-    if(obj.zoom) zoomLevel = obj.zoom;
-    if(obj.pengeluaran) localStorage.setItem("kasPengeluaran_v1", JSON.stringify(obj.pengeluaran));
-    savePages();
+    var meta = JSON.parse(await r.text());
+    if(!meta || !meta.waktu) return;
+    if(meta.waktu <= syncTerakhir) return;
+    if(meta.waktu <= _waktuLokal) return;
+    syncTerakhir = meta.waktu; lagiSync = true;
+    var newPages = [];
+    for(var p=0;p<meta.totalPages;p++){
+      var dataGabung = [];
+      var namaPage = "Halaman "+(p+1);
+      var autoN = true;
+      for(var c=0;c<meta.chunks[p];c++){
+        var rc = await fetch("https://kvdb.io/"+SYNC_BUCKET+"/"+SYNC_ROOM+"_p"+p+"_c"+c);
+        var obj = JSON.parse(await rc.text());
+        if(obj){ namaPage = obj.nama||namaPage; autoN = obj.autoNunggak; dataGabung = dataGabung.concat(obj.data||[]); }
+      }
+      newPages.push({nama: namaPage, data: dataGabung, autoNunggak: autoN});
+    }
+    pages = newPages;
+    currentPageIndex = meta.currentPageIndex||0;
+    if(meta.zoom) zoomLevel = meta.zoom;
+    if(meta.pengeluaran) localStorage.setItem("kasPengeluaran_v1", JSON.stringify(meta.pengeluaran));
+    savePagesAsli();
     renderPagesBar(); render(); applyZoom();
     lagiSync = false;
-  }catch(e){ lagiSync=false; }
+  }catch(e){ lagiSync = false; }
 }
-
-// Bungkus savePages biar tiap ketik langsung naik ke Cloud
-var _saveAsli = window.savePages;
+var savePagesAsli = window.savePages;
 window.savePages = function(){
-  _saveAsli();
-  window._waktuLokal = Date.now();
-  syncTerakhir = window._waktuLokal;
+  savePagesAsli();
+  if(lagiSync) return;
+  _waktuLokal = Date.now(); syncTerakhir = _waktuLokal;
   pushKeCloud();
 };
-// Bungkus simpan pengeluaran juga
-setInterval(function(){
-  var _s = localStorage.getItem("kasPengeluaran_v1");
-  if(_s !== window._pengeluaranTerakhir){
-    window._pengeluaranTerakhir = _s;
-    pushKeCloud();
-  }
-}, 2000);
-
-// Cek Cloud tiap 2 detik
-setInterval(tarikDariCloud, 2000);
+setInterval(tarikDariCloud, 3000);
 tarikDariCloud();
-
-// Kasih tau kalau sync jalan
 setTimeout(function(){
-  var b = document.createElement("div");
-  b.textContent = "● SYNC 3 HP AKTIF - " + SYNC_ROOM;
-  b.style.cssText = "position:fixed;top:52px;right:10px;background:#1b5e20;color:#a5d6a7;font-size:11px;padding:6px 10px;border-radius:20px;z-index:99";
+  var b=document.createElement("div");
+  b.textContent="● SYNC 3 HP V2 AKTIF - "+SYNC_ROOM;
+  b.style.cssText="position:fixed;top:52px;right:10px;background:#1b5e20;color:#a5d6a7;font-size:11px;padding:6px 10px;border-radius:20px;z-index:99";
   document.body.appendChild(b);
-}, 1000);
+},1000);
 </script>
 </body></html>
