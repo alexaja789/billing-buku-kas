@@ -770,4 +770,43 @@ setTimeout(function(){
   };
 }, 1500);
 </script>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script>
+// === B - 1 QR KUNCI AJA ===
+setTimeout(()=>{
+  var bar=document.createElement("div");
+  bar.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#111;padding:10px;display:flex;gap:8px;z-index:99999;";
+  bar.innerHTML='<button id="btnBuatQR" style="flex:1;background:#000;color:#fff;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;">📷 BUAT 1 QR</button><button id="btnScanQR" style="flex:1;background:#25D366;color:#fff;padding:14px;border:none;border-radius:10px;font-weight:bold;font-size:16px;">📱 SCAN 1 QR</button>';
+  document.body.appendChild(bar);
+
+  // HP 495: BIKIN 1 QR
+  document.getElementById("btnBuatQR").onclick=()=>{
+    var w=window.open("");
+    w.document.write('<div style="text-align:center;font-family:sans-serif;"><h2>Screenshot ini, kirim ke WA</h2><canvas id="c" style="width:90%;"></canvas><p>Kode: GACCES-495</p></div>');
+    setTimeout(()=>{ QRCode.toCanvas(w.document.getElementById("c"), "GACCES-495", {width:600, margin:1}); }, 300);
+  };
+
+  // HP LAIN: SCAN 1 QR -> OTOMATIS AMBIL
+  document.getElementById("btnScanQR").onclick=()=>{
+    var box=document.createElement("div");
+    box.style.cssText="position:fixed;inset:0;background:#000;z-index:100000;padding:10px;";
+    box.innerHTML='<div id="reader" style="width:100%;"></div><p style="color:#fff;text-align:center;">Arahkan ke QR dari WA</p><button id="tutupScan" style="width:100%;padding:12px;background:#333;color:#fff;border:none;border-radius:10px;">TUTUP</button>';
+    document.body.appendChild(box);
+    var sc=new Html5Qrcode("reader");
+    sc.start({facingMode:"environment"}, {fps:10, qrbox:250}, (kode)=>{
+      sc.stop().then(()=>{
+        box.remove();
+        alert("QR dapet: "+kode+" Lagi ngambil 495 org...");
+        // Langsung pencet tombol AMBIL yang lama secara otomatis
+        var btnAmbil=document.getElementById("btnAmbil")||document.querySelector('button[onclick*="tarik"]');
+        if(btnAmbil) btnAmbil.click();
+        else if(window.tarikDariCloud) window.tarikDariCloud();
+        else location.reload();
+      });
+    });
+    document.getElementById("tutupScan").onclick=()=>{ sc.stop().then(()=>box.remove()); };
+  };
+},1500);
+</script>
 </body></html>
